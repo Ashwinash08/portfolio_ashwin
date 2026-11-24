@@ -3,7 +3,7 @@ export const educationData = [
         degree: "Master of Computer Applications (MCA)",
         institution: "East Point College Of Higher Education",
         period: "2024 - 2026",
-        status: "Pursuing",
+        status: "Completed",
         gradeType: "CGPA",
         score: "8.5 / 10",
         percentage: "85%",

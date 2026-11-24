@@ -33,7 +33,7 @@ const About = () => {
             Engineering software with <em>craft</em>, precision, and purpose.
           </h2>
           <p className="nuance-editorial-sub">
-            Completed MCA Graduate from East Point College, Bangalore, actively seeking software developer roles where I can deliver production value.
+            I am a passionate and motivated MCA graduate with a strong foundation in Full Stack Web Development, Artificial Intelligence, and emerging technologies. I enjoy building responsive, user-friendly web applications and developing innovative solutions to real-world problems. I have hands-on experience with various programming languages, frameworks, databases, and development tools, and I am always eager to learn new technologies and enhance my technical skills.
           </p>
         </div>
 

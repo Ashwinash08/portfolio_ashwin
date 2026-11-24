@@ -91,7 +91,7 @@ const Hero = ({ onNavigate }) => {
 
             {/* Lead Description */}
             <p className="nuance-hero-paragraph">
-              I have completed MCA from <strong>East Point College of Higher Education, Bangalore (8.5 CGPA)</strong>. As an MCA Graduate, I architect production-grade web systems with React, Python, and Django, and engineer practical AI/ML solutions built for scale and enduring performance.
+              Motivated MCA graduate with a strong foundation in Full Stack Web Development and Artificial Intelligence. Skilled in developing responsive web applications, solving real-world problems, and working with modern technologies. Passionate about continuous learning, innovation, and building efficient software solutions.
             </p>
 
             {/* Download Resume / Explore CTA */}

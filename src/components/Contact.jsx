@@ -232,10 +232,9 @@ const Contact = () => {
           {/* Left Column: Direct Communication Channels */}
           <div className="contact-channels-column">
             <div className="bento-column-header">
-              <span className="bento-bullet">◆</span>
+              <span className="bento-bullet"></span>
               <h3 className="bento-title-text">Direct Channels</h3>
-            </div>
-
+            </div><br />
             <div className="contact-channel-stack">
               {CONTACT_CHANNELS.map((ch, idx) => (
                 <motion.div
@@ -296,23 +295,16 @@ const Contact = () => {
           {/* Right Column: Architectural Transmission Form */}
           <div className="contact-form-column">
             <div className="bento-column-header">
-              <span className="bento-bullet">◆</span>
+              <span className="bento-bullet"></span>
               <h3 className="bento-title-text">Direct Dispatch</h3>
-            </div>
-
+            </div><br />
             <div className="contact-form-card">
               <div className="corner-bracket corner-tl" aria-hidden="true" />
               <div className="corner-bracket corner-tr" aria-hidden="true" />
               <div className="corner-bracket corner-bl" aria-hidden="true" />
               <div className="corner-bracket corner-br" aria-hidden="true" />
 
-              <div className="form-card-intro">
-                <span className="form-eyebrow">TRANSMISSION PROTOCOL</span>
-                <h4 className="form-headline">Send a Structured Inquiry</h4>
-                <p className="form-sub-desc">
-                  Messages are sent directly to my personal developer inbox. I prioritize technical engineering inquiries and responses are typically within 24 hours.
-                </p>
-              </div>
+
 
               <form onSubmit={handleFormSubmit} noValidate className="nuance-inquiry-form">
                 {/* Honeypot Spam Field */}

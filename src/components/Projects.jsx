@@ -20,7 +20,7 @@ const Projects = () => {
             <span className="nuance-micro-badge">PROJECTS</span>
           </div>
           <h2 id="works-title" className="nuance-editorial-title">
-            Selected Projects
+            Academic Projects
           </h2>
           <p className="nuance-editorial-sub">
             A curated selection of software platforms, machine learning forecast systems, and cryptographic provenance platforms.
