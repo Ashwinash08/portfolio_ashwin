@@ -255,11 +255,18 @@ img, svg, video {
   border: 1px solid var(--border-subtle);
   color: #1a1c1c;
   cursor: pointer;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.nuance-hamburger-btn:hover {
+  border-color: var(--accent);
 }
 
 /* Mobile Drawer */
@@ -284,6 +291,9 @@ img, svg, video {
   padding: 24px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
   position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .drawer-top-row {
@@ -305,10 +315,20 @@ img, svg, video {
   background: #ffffff;
   border: 1px solid var(--border-subtle);
   color: #1a1c1c;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.drawer-close-cross:hover {
+  border-color: var(--accent);
 }
 
 .drawer-links-column {
@@ -322,16 +342,18 @@ img, svg, video {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
+  padding: 12px 16px;
+  min-height: 48px;
   border-radius: 8px;
   background: #ffffff;
   border: 1px solid var(--border-subtle);
   color: #1a1c1c;
   font-family: var(--font-sans);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
+  transition: all 0.15s ease;
 }
 
 .drawer-nav-item.active {
@@ -1558,7 +1580,7 @@ img, svg, video {
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-width: 170px;
+  min-width: 0;
 }
 
 .channel-type-label {
@@ -1917,9 +1939,14 @@ img, svg, video {
 }
 
 /* ---------- 15. RESPONSIVE BREAKPOINTS (NUANCE EXACT) ---------- */
-@media (max-width: 1024px) {
-  .nuance-nav-menu,
+@media (max-width: 1180px) {
   .status-live-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 1060px) {
+  .nuance-nav-menu {
     display: none;
   }
 
@@ -1944,6 +1971,7 @@ img, svg, video {
   .nuance-hero-left {
     border-right: none;
     border-bottom: 1px solid var(--border-subtle);
+    padding: clamp(28px, 5vw, 48px) clamp(16px, 4vw, 32px);
   }
 
   .nuance-hero-right {
@@ -1969,20 +1997,6 @@ img, svg, video {
   .skills-cards-wrapper {
     grid-template-columns: 1fr;
   }
-
-  .nuance-metrics-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .nuance-metric-box {
-    border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .nuance-metric-box:last-child {
-    border-bottom: none;
-  }
 }
 
 @media (max-width: 640px) {
@@ -1995,37 +2009,175 @@ img, svg, video {
   }
 
   .nuance-section {
-    padding: 40px 16px;
+    padding: 48px 16px;
   }
 
   .nuance-hero-cta-group {
     flex-direction: column;
     align-items: stretch;
+    width: 100%;
+    gap: 10px;
   }
 
   .nuance-cta-btn-dark,
   .nuance-cta-btn-outline {
     justify-content: center;
+    width: 100%;
+    min-height: 48px;
   }
 
-  .nuance-footer-meta-row {
-    flex-direction: column;
-    align-items: flex-start;
+  .nuance-metrics-row {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  .nuance-footer-bottom-row {
-    flex-direction: column;
-    align-items: flex-start;
+  .nuance-metric-box {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 18px 14px;
+  }
+
+  .nuance-metric-box:last-child {
+    border-bottom: none;
   }
 
   .channel-card-body {
     flex-direction: column;
     align-items: flex-start;
+    gap: 14px;
+  }
+
+  .channel-content {
+    min-width: 0;
+    width: 100%;
   }
 
   .channel-actions-row {
     width: 100%;
     justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .channel-action-btn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .contact-form-card {
+    padding: 20px 16px;
+  }
+
+  .nuance-form-input,
+  .nuance-form-select,
+  .nuance-form-textarea {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on input focus */
+  }
+
+  .about-status-strip {
+    padding: 20px 16px;
+  }
+
+  .status-strip-cta-col {
+    width: 100%;
+  }
+
+  .status-strip-cta-col .nuance-cta-btn-dark {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .work-actions-row {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .nuance-btn-outline-sm,
+  .nuance-btn-dark-sm {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nuance-footer-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .nuance-footer-bottom-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nuance-typewriter-heading {
+    font-size: clamp(1.75rem, 7vw, 2.3rem);
+  }
+
+  .nuance-editorial-title {
+    font-size: clamp(1.65rem, 6.5vw, 2.2rem);
+  }
+
+  .metric-val {
+    font-size: 1.85rem;
+  }
+
+  .bento-edu-card,
+  .service-card,
+  .nuance-work-card,
+  .nuance-skill-category-card {
+    padding: 18px 14px;
+  }
+
+  .edu-scores-next-line {
+    gap: 6px;
+  }
+
+  .edu-score-chip {
+    padding: 4px 8px;
+    font-size: 0.76rem;
+  }
+
+  .nuance-tab-chip {
+    padding: 6px 12px;
+    font-size: 0.74rem;
+  }
+
+  .nuance-tech-pill-card {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .footer-links-row {
+    gap: 10px 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-sub-title {
+    display: none;
+  }
+
+  .nuance-header-cta {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .nuance-section {
+    padding: 36px 12px;
+  }
+
+  .nuance-drawer-sheet {
+    padding: 16px;
   }
 }
 
