@@ -11,9 +11,9 @@ const ProjectVisualCard = ({ project, isModal = false }) => {
         if (t.includes('event')) {
             return {
                 monogram: 'EMS',
-                gradient: 'linear-gradient(135deg, rgba(16, 185, 129, 0.35) 0%, rgba(5, 150, 105, 0.15) 100%)',
-                accentColor: 'var(--accent, #10b981)',
-                bgGradient: 'radial-gradient(ellipse at 80% 20%, rgba(16, 185, 129, 0.18) 0%, transparent 70%)',
+                gradient: 'linear-gradient(135deg, rgba(0, 210, 255, 0.35) 0%, rgba(2, 132, 199, 0.15) 100%)',
+                accentColor: 'var(--accent, #00d2ff)',
+                bgGradient: 'radial-gradient(ellipse at 80% 20%, rgba(0, 210, 255, 0.18) 0%, transparent 70%)',
                 badgeText: 'Web Application',
                 stat: 'Event Management',
                 icon: (
@@ -36,9 +36,9 @@ const ProjectVisualCard = ({ project, isModal = false }) => {
         } else if (t.includes('bitcoin') || t.includes('crypto')) {
             return {
                 monogram: 'BTC',
-                gradient: 'linear-gradient(135deg, rgba(6, 182, 212, 0.35) 0%, rgba(16, 185, 129, 0.15) 100%)',
-                accentColor: 'var(--accent-2, #00f2fe)',
-                bgGradient: 'radial-gradient(ellipse at 80% 20%, rgba(0, 242, 254, 0.18) 0%, transparent 70%)',
+                gradient: 'linear-gradient(135deg, rgba(56, 189, 248, 0.35) 0%, rgba(59, 130, 246, 0.15) 100%)',
+                accentColor: 'var(--accent-2, #3b82f6)',
+                bgGradient: 'radial-gradient(ellipse at 80% 20%, rgba(59, 130, 246, 0.18) 0%, transparent 70%)',
                 badgeText: 'Machine Learning',
                 stat: 'Time Series',
                 icon: (
@@ -57,9 +57,9 @@ const ProjectVisualCard = ({ project, isModal = false }) => {
         } else if (t.includes('food') || t.includes('organic')) {
             return {
                 monogram: 'FSC',
-                gradient: 'linear-gradient(135deg, rgba(34, 197, 94, 0.35) 0%, rgba(16, 185, 129, 0.12) 100%)',
-                accentColor: 'var(--success, #22c55e)',
-                bgGradient: 'radial-gradient(ellipse at 80% 20%, rgba(34, 197, 94, 0.18) 0%, transparent 70%)',
+                gradient: 'linear-gradient(135deg, rgba(14, 165, 233, 0.35) 0%, rgba(0, 210, 255, 0.12) 100%)',
+                accentColor: 'var(--accent-hover, #38bdf8)',
+                bgGradient: 'radial-gradient(ellipse at 80% 20%, rgba(14, 165, 233, 0.18) 0%, transparent 70%)',
                 badgeText: 'Blockchain',
                 stat: 'Farm To Table',
                 icon: (
@@ -81,9 +81,9 @@ const ProjectVisualCard = ({ project, isModal = false }) => {
         } else {
             return {
                 monogram: 'DTW',
-                gradient: 'linear-gradient(135deg, rgba(52, 211, 153, 0.35) 0%, rgba(16, 185, 129, 0.15) 100%)',
-                accentColor: 'var(--accent-hover, #34d399)',
-                bgGradient: 'radial-gradient(ellipse at 80% 20%, rgba(52, 211, 153, 0.18) 0%, transparent 70%)',
+                gradient: 'linear-gradient(135deg, rgba(0, 210, 255, 0.35) 0%, rgba(56, 189, 248, 0.15) 100%)',
+                accentColor: 'var(--accent, #00d2ff)',
+                bgGradient: 'radial-gradient(ellipse at 80% 20%, rgba(0, 210, 255, 0.18) 0%, transparent 70%)',
                 badgeText: 'Artificial Intelligence',
                 stat: 'Real-Time Twin',
                 icon: (

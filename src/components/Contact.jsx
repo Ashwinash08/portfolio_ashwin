@@ -279,9 +279,9 @@ const Contact = () => {
                                                 onClick={(e) => copyToClipboard(info.key, info.copyText, e)}
                                                 aria-label={`Copy ${info.label} to clipboard`}
                                                 style={{
-                                                    background: copiedKey === info.key ? '#10b981' : 'var(--bg-tertiary)',
+                                                    background: copiedKey === info.key ? 'var(--accent)' : 'var(--bg-tertiary)',
                                                     border: '1px solid var(--card-border)',
-                                                    color: copiedKey === info.key ? '#ffffff' : 'var(--text-primary)',
+                                                    color: copiedKey === info.key ? 'var(--on-accent)' : 'var(--text-primary)',
                                                     padding: '0.4rem 0.75rem',
                                                     minHeight: '44px',
                                                     minWidth: '64px',
@@ -470,10 +470,10 @@ const Contact = () => {
                                             animate={{ opacity: 1, scale: 1 }}
                                             style={{
                                                 padding: '0.55rem 0.8rem',
-                                                background: submitStatus === 'error' ? 'rgba(239, 68, 68, 0.12)' : 'rgba(16, 185, 129, 0.12)',
-                                                border: `1px solid ${submitStatus === 'error' ? 'rgba(239, 68, 68, 0.3)' : 'rgba(16, 185, 129, 0.3)'}`,
+                                                background: submitStatus === 'error' ? 'rgba(239, 68, 68, 0.12)' : 'rgba(0, 210, 255, 0.12)',
+                                                border: `1px solid ${submitStatus === 'error' ? 'rgba(239, 68, 68, 0.3)' : 'rgba(0, 210, 255, 0.35)'}`,
                                                 borderRadius: '8px',
-                                                color: submitStatus === 'error' ? '#ef4444' : '#10b981',
+                                                color: submitStatus === 'error' ? '#ef4444' : 'var(--accent, #00d2ff)',
                                                 fontSize: '0.8rem',
                                                 fontWeight: '600',
                                                 textAlign: 'center',

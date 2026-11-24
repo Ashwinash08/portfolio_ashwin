@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import bgVideo from '../assets/Green-Digital-Code-SnapYT.App.mp4';
+import bgVideo from '../assets/cyber-blue-tunnel.mp4';
 
 const BackgroundAura = () => {
     const videoRef = useRef(null);
@@ -8,15 +8,15 @@ const BackgroundAura = () => {
         const video = videoRef.current;
         if (!video) return;
 
-        // Reduce video animation / playback speed per user request (calm, ambient digital matrix flow)
-        video.playbackRate = 0.45;
+        // Reduced 25% animation speed per user request (0.75x smooth cyber tunnel flow)
+        video.playbackRate = 0.75;
 
         const handlePlay = () => {
-            if (video) video.playbackRate = 0.45;
+            if (video) video.playbackRate = 0.75;
         };
 
         const handleLoaded = () => {
-            if (video) video.playbackRate = 0.45;
+            if (video) video.playbackRate = 0.75;
         };
 
         video.addEventListener('play', handlePlay);
@@ -65,10 +65,10 @@ const BackgroundAura = () => {
                 pointerEvents: 'none',
                 zIndex: 0,
                 contain: 'strict',
-                backgroundColor: 'var(--bg, #060a08)'
+                backgroundColor: 'var(--bg, #040711)'
             }}
         >
-            {/* The Green Digital Code background video with reduced opacity & speed */}
+            {/* The Cyber Blue Tunnel background video with reduced speed & opacity */}
             <video
                 ref={videoRef}
                 src={bgVideo}
@@ -87,7 +87,7 @@ const BackgroundAura = () => {
                     width: 'auto',
                     height: 'auto',
                     objectFit: 'cover',
-                    opacity: 0.22, // Reduced opacity per user request
+                    opacity: 0.18, // Decreased 20% opacity per user request (0.22 -> 0.18)
                     filter: 'contrast(1.15) brightness(0.95)',
                     pointerEvents: 'none'
                 }}
@@ -98,17 +98,17 @@ const BackgroundAura = () => {
                 style={{
                     position: 'absolute',
                     inset: 0,
-                    background: 'radial-gradient(ellipse at 50% 30%, rgba(6, 10, 8, 0.45) 0%, rgba(6, 10, 8, 0.88) 100%)',
+                    background: 'radial-gradient(ellipse at 50% 30%, rgba(4, 7, 17, 0.40) 0%, rgba(4, 7, 17, 0.88) 100%)',
                     pointerEvents: 'none'
                 }}
             />
 
-            {/* Subtle cyber grid dot pattern */}
+            {/* Subtle cyber grid dot pattern with neon cyan tint */}
             <div
                 style={{
                     position: 'absolute',
                     inset: 0,
-                    backgroundImage: 'radial-gradient(rgba(52, 211, 153, 0.04) 1px, transparent 1px)',
+                    backgroundImage: 'radial-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px)',
                     backgroundSize: '32px 32px',
                     pointerEvents: 'none'
                 }}

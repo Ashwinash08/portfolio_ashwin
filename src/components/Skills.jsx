@@ -40,7 +40,7 @@ const Skills = () => {
                                 >
                                     <SpotlightCard
                                         className="skill-badge-box"
-                                        spotlightColor="rgba(16, 185, 129, 0.28)"
+                                        spotlightColor="rgba(0, 210, 255, 0.28)"
                                     >
                                         <span style={{ position: 'relative', zIndex: 3 }}>{skillName}</span>
                                     </SpotlightCard>
