@@ -3,16 +3,13 @@ import { motion } from 'framer-motion';
 import ashwinProfile from '../assets/ashwin-profile.jpg';
 
 const ROTATING_PHRASES = [
-  'delivers impact.',
-  'scales effortlessly.',
-  'solves real problems.',
-  'creates enduring value.'
+  'Ashwin E.'
 ];
 
 const METRICS = [
-  { value: '8.5', label: 'CGPA', sub: 'East Point College' },
-  { value: '5+', label: 'Projects', sub: 'Full-Stack & AI/ML' },
-  { value: '2026', label: 'Grad Class', sub: 'Available to Join' }
+  { value: '8.5', label: 'CGPA', sub: 'East Point College of Higher Education' },
+  { value: '4+', label: 'Projects', sub: 'Web Development, Full-Stack & AI/ML' },
+  { value: '2026', label: 'MCA Graduate', sub: 'Bangalore North University' }
 ];
 
 const Hero = ({ onNavigate }) => {
@@ -85,11 +82,8 @@ const Hero = ({ onNavigate }) => {
 
             {/* Typewriter Heading */}
             <div className="nuance-hero-title-stack">
-              <h1 className="nuance-hero-eyebrow">
-                Ashwin E
-              </h1>
               <h2 className="nuance-typewriter-heading">
-                <span>I build software that </span>
+                <span>Hello, I'm </span>
                 <span className="nuance-typewriter-text">{displayedText}</span>
                 <span className="nuance-blinking-cursor" aria-hidden="true">|</span>
               </h2>
@@ -97,8 +91,7 @@ const Hero = ({ onNavigate }) => {
 
             {/* Lead Description */}
             <p className="nuance-hero-paragraph">
-              MCA Graduate from <strong>East Point College of Higher Education, Bangalore (8.5 CGPA)</strong>.
-              I architect production-grade web systems with React, Python, and Django, and engineer practical AI/ML solutions built for scale and enduring performance.
+              I have completed MCA from <strong>East Point College of Higher Education, Bangalore (8.5 CGPA)</strong>. As an MCA Graduate, I architect production-grade web systems with React, Python, and Django, and engineer practical AI/ML solutions built for scale and enduring performance.
             </p>
 
             {/* Download Resume / Explore CTA */}

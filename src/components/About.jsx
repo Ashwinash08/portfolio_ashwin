@@ -6,7 +6,7 @@ const ABOUT_PILLARS = [
   {
     num: '01',
     title: 'Academic Excellence',
-    desc: 'Maintaining an 8.5 CGPA in Master of Computer Applications at East Point College of Higher Education, Bangalore, with deep foundations in data structures, algorithms, and database systems.'
+    desc: 'Graduated with an 8.5 CGPA in Master of Computer Applications at East Point College of Higher Education, Bangalore, with deep foundations in data structures, algorithms, and database systems.'
   },
   {
     num: '02',
@@ -33,7 +33,7 @@ const About = () => {
             Engineering software with <em>craft</em>, precision, and purpose.
           </h2>
           <p className="nuance-editorial-sub">
-            I am currently in the final semester of my MCA at East Point College, Bangalore, actively seeking software developer roles where I can deliver production value.
+            Completed MCA Graduate from East Point College, Bangalore, actively seeking software developer roles where I can deliver production value.
           </p>
         </div>
 
