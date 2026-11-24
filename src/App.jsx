@@ -13,6 +13,7 @@ const Services = lazy(() => import('./components/Services'));
 const Projects = lazy(() => import('./components/Projects'));
 const Education = lazy(() => import('./components/Education'));
 const Skills = lazy(() => import('./components/Skills'));
+const Experience = lazy(() => import('./components/Experience'));
 const Contact = lazy(() => import('./components/Contact'));
 
 const SECTIONS = [
@@ -22,6 +23,7 @@ const SECTIONS = [
   { id: 'bento', label: 'Education' },
   { id: 'design-tools', label: 'Skills' },
   { id: 'works', label: 'Projects' },
+  { id: 'internship', label: 'Internship' },
   { id: 'contact', label: 'Contact' }
 ];
 
@@ -127,6 +129,9 @@ function App() {
 
           {/* Selected Projects (Then Projects) */}
           <Projects />
+
+          {/* Internship Section (After Projects) */}
+          <Experience />
 
           {/* Contact Section */}
           <Contact />

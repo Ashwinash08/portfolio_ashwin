@@ -79,7 +79,7 @@ const Hero = ({ onNavigate }) => {
             <div className="nuance-hero-role-row">
               <span className="nuance-role-badge">
                 <span className="nuance-green-dot" aria-hidden="true" />
-                <span>Full-Stack &amp; AI Developer</span>
+                <span>MCA Graduate | Aspiring Software Engineer</span>
               </span>
             </div>
 
@@ -97,7 +97,7 @@ const Hero = ({ onNavigate }) => {
 
             {/* Lead Description */}
             <p className="nuance-hero-paragraph">
-              Final-semester MCA student at <strong>East Point College of Higher Education, Bangalore (8.5 CGPA)</strong>.
+              MCA Graduate from <strong>East Point College of Higher Education, Bangalore (8.5 CGPA)</strong>.
               I architect production-grade web systems with React, Python, and Django, and engineer practical AI/ML solutions built for scale and enduring performance.
             </p>
 
