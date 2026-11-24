@@ -220,10 +220,17 @@ const Contact = () => {
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    {/* Section Header with Horizontal Line (Image 1 Style) */}
-                    <div className="section-header-line">
-                        <h2 id="contact-title" className="section-title-line">GET IN TOUCH</h2>
-                        <div className="section-title-rule" />
+                    {/* Nuance Section Header */}
+                    <div style={{ marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
+                        <div className="nuance-badge-row">
+                            <span className="nuance-section-badge">CONTACT &amp; INQUIRIES</span>
+                        </div>
+                        <h2 id="contact-title" className="nuance-section-title">
+                            Let&apos;s start a <em>conversation</em>.
+                        </h2>
+                        <p className="nuance-section-subtitle">
+                            Have a role, project, or question? Send a message or reach out through my direct links.
+                        </p>
                     </div>
 
                     {/* Hidden announcer for screen readers */}

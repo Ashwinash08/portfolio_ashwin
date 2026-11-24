@@ -13,10 +13,17 @@ const Experience = () => {
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    {/* Section Header with Horizontal Line (Image 1 Style) */}
-                    <div className="section-header-line">
-                        <h2 id="experience-title" className="section-title-line">INTERNSHIP</h2>
-                        <div className="section-title-rule" />
+                    {/* Nuance Section Header */}
+                    <div style={{ marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
+                        <div className="nuance-badge-row">
+                            <span className="nuance-section-badge">INTERNSHIPS &amp; EXPERIENCE</span>
+                        </div>
+                        <h2 id="experience-title" className="nuance-section-title">
+                            Hands-on industry <em>experience</em> building production software.
+                        </h2>
+                        <p className="nuance-section-subtitle">
+                            Practical internships in full-stack web development and applied artificial intelligence.
+                        </p>
                     </div>
 
                     {/* Timeline wrapper */}

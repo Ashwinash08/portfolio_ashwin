@@ -1,33 +1,38 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import MarqueeTicker from './components/MarqueeTicker';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import BackgroundAura from './components/BackgroundAura';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Code-split below-the-fold sections for instant initial paint & optimal Core Web Vitals
+// Code-split below-the-fold sections for instant initial paint & optimal performance
 const About = lazy(() => import('./components/About'));
+const Services = lazy(() => import('./components/Services'));
+const Projects = lazy(() => import('./components/Projects'));
 const Education = lazy(() => import('./components/Education'));
 const Skills = lazy(() => import('./components/Skills'));
-const Projects = lazy(() => import('./components/Projects'));
 const Experience = lazy(() => import('./components/Experience'));
+const FAQ = lazy(() => import('./components/FAQ'));
 const Contact = lazy(() => import('./components/Contact'));
 
 const SECTIONS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'services', label: 'What I Do' },
+  { id: 'projects', label: 'Works' },
   { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' }
 ];
 
 const SectionFallback = () => (
   <div
     style={{
-      minHeight: '280px',
+      minHeight: '240px',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -46,7 +51,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [showBackToTop, setShowBackToTop] = useState(false);
 
-  // Enforce Digital Emerald / Green Code Dark Theme permanently
+  // Enforce Electric Cyber Blue Dark Theme permanently
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'dark');
     document.documentElement.style.colorScheme = 'dark';
@@ -98,7 +103,7 @@ function App() {
       <CustomCursor />
       <BackgroundAura />
 
-      {/* Clean Top Navigation (Stays at top of page, does not follow to other sections) */}
+      {/* Nuance Clean Top Navigation */}
       <Header
         currentPage={activeSection}
         onNavigate={navigateTo}
@@ -106,34 +111,40 @@ function App() {
       />
 
       <main id="main-content" tabIndex="-1" style={{ position: 'relative', zIndex: 1, outline: 'none' }}>
-        {/* Hero Section */}
+        {/* Editorial Split Hero Section */}
         <Hero onNavigate={navigateTo} />
+
+        {/* Continuous Flowing Marquee Ticker */}
+        <MarqueeTicker />
 
         <Suspense fallback={<SectionFallback />}>
           {/* About Section */}
           <About />
-          <br />
 
-          {/* Academic Journey & Skills */}
-          <Education />
-          <br />
-          <Skills />
-          <br />
+          {/* What I Do / Services Grid */}
+          <Services />
 
-          {/* Featured Projects */}
+          {/* Selected Works / Projects Showcase */}
           <Projects />
-          <br />
 
-          {/* Career & Experience */}
+          {/* Academic Journey & Engineering Process Bento */}
+          <Education />
+
+          {/* Technical Skills & Expertise (Zero Percentages) */}
+          <Skills />
+
+          {/* Internship & Experience */}
           <Experience />
-          <br />
 
-          {/* Get in Touch */}
+          {/* Frequently Asked Questions */}
+          <FAQ />
+
+          {/* Contact / Inquiries */}
           <Contact />
         </Suspense>
       </main>
 
-      {/* Semantic Footer */}
+      {/* Editorial Footer */}
       <Footer onNavigate={navigateTo} />
 
       {/* Floating Back to Top Button */}
