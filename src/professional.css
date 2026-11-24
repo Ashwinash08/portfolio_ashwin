@@ -1249,70 +1249,58 @@ img, svg, video {
   letter-spacing: -0.1px;
 }
 
-/* ---------- 11. BENTO: EDUCATION & ENGINEERING PROCESS ---------- */
-.nuance-bento-layout {
+/* ---------- 11. EDUCATION ARCHITECTURAL GRID ---------- */
+.nuance-education-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  align-items: stretch;
-}
-
-.bento-column-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.bento-bullet {
-  color: #00a825;
-  font-size: 0.85rem;
-}
-
-.bento-title-text {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.bento-edu-cards-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 
 .bento-edu-card {
-  background: #ffffff;
+  background: var(--card-bg, #ffffff);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  padding: 20px;
+  padding: 24px;
   position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bento-edu-card:hover {
+  border-color: var(--accent);
+}
+
+.edu-card-content-top {
+  display: flex;
+  flex-direction: column;
 }
 
 .edu-top-flex {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: flex-start;
 }
 
 .edu-icon-container {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   flex-shrink: 0;
 }
 
 .edu-info-group {
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 
 .edu-heading-row {
@@ -1324,7 +1312,7 @@ img, svg, video {
 
 .edu-degree-heading {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
@@ -1343,10 +1331,10 @@ img, svg, video {
 
 .edu-college-name {
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
   display: block;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .edu-scores-next-line {
@@ -1354,8 +1342,7 @@ img, svg, video {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 10px;
-  margin-bottom: 4px;
+  margin-top: 14px;
 }
 
 .edu-score-chip {
@@ -1363,7 +1350,7 @@ img, svg, video {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   background: var(--chip-bg, var(--surface-2));
   padding: 4px 10px;
   border-radius: 6px;
@@ -1379,10 +1366,14 @@ img, svg, video {
   font-weight: 700;
 }
 
+.edu-card-content-bottom {
+  margin-top: 16px;
+}
+
 .edu-card-divider-line {
   height: 1px;
   background: var(--border-subtle);
-  margin: 14px 0;
+  margin-bottom: 14px;
 }
 
 .edu-bottom-flex {
@@ -1395,157 +1386,14 @@ img, svg, video {
 
 .edu-meta-field {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
 }
 
 .edu-period-badge {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--text-muted);
-}
-
-/* Process Tracker & Craft Cards */
-.nuance-process-card {
-  background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 24px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin-bottom: 20px;
-}
-
-.stepper-buttons-row {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-
-.stepper-btn-chip {
-  flex: 1;
-  min-width: 60px;
-  padding: 8px 6px;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-2);
+  font-size: 0.76rem;
   color: var(--text-secondary);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  transition: all 0.2s ease;
-}
-
-.stepper-btn-chip.active {
-  background: #1a1c1c;
-  border-color: #1a1c1c;
-  color: #ffffff;
-}
-
-.chip-phase-num {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.stepper-btn-chip.active .chip-phase-num {
-  color: #00a825;
-}
-
-.chip-phase-label {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
-.stepper-active-box {
-  padding: 18px;
-  border-radius: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--border-subtle);
-}
-
-.stepper-deliverables-wrap {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--border-subtle);
-}
-
-.deliverables-heading {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: block;
-  margin-bottom: 8px;
-}
-
-.deliverables-chips-row {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.deliverable-chip {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  background: var(--surface-1);
-  border: 1px solid var(--border-subtle);
-  padding: 3px 8px;
-  border-radius: 4px;
-  color: var(--text-secondary);
-}
-
-.stepper-meta-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-.phase-indicator {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #00a825;
-  letter-spacing: 0.08em;
-}
-
-.phase-tagline {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.active-phase-title {
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 4px 0 6px 0;
-}
-
-.active-phase-desc {
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin: 0;
-}
-
-.nuance-craft-card {
-  background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 24px;
-  position: relative;
 }
 
 .craft-eyebrow {
@@ -2079,7 +1927,7 @@ img, svg, video {
     display: flex;
   }
 
-  .nuance-bento-layout {
+  .nuance-education-grid {
     grid-template-columns: 1fr;
   }
 

@@ -46,28 +46,17 @@ const SectionFallback = () => (
 function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem('portfolio-theme') || 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
 
-  // Apply theme to document
+  // Default to clean Nuance Light styling
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.style.colorScheme = theme;
+    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.style.colorScheme = 'light';
     try {
-      localStorage.setItem('portfolio-theme', theme);
+      localStorage.removeItem('portfolio-theme');
     } catch {
-      // Ignore in private browsing
+      // Ignore
     }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
-  };
+  }, []);
 
   // Scroll spy to highlight active nav link based on scroll position
   useEffect(() => {
@@ -109,13 +98,11 @@ function App() {
       <CustomCursor />
       <BackgroundAura />
 
-      {/* Nuance Sticky Header with Dark Theme Toggle */}
+      {/* Nuance Sticky Header */}
       <Header
         currentPage={activeSection}
         onNavigate={navigateTo}
         pages={SECTIONS}
-        theme={theme}
-        onToggleTheme={toggleTheme}
       />
 
       <main id="main-content" tabIndex="-1" className="nuance-main-canvas" style={{ outline: 'none' }}>
