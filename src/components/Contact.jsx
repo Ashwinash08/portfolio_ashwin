@@ -217,7 +217,7 @@ const Contact = () => {
         {/* Nuance Section Header */}
         <div className="nuance-section-header">
           <div className="nuance-badge-wrap">
-            <span className="nuance-micro-badge">GET IN TOUCH</span>
+            <span className="nuance-micro-badge">CONTACT &amp; INQUIRIES</span>
           </div>
           <h2 id="contact-title" className="nuance-editorial-title">
             Let&apos;s architect something <em>impactful</em>.

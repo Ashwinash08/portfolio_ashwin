@@ -1946,7 +1946,7 @@ img, svg, video {
 .nuance-footer-wrapper {
   background-color: var(--bg);
   border-top: 1px solid var(--border-subtle);
-  padding: 64px 32px 32px 32px;
+  padding: 48px 32px 32px 32px;
   width: 100%;
 }
 

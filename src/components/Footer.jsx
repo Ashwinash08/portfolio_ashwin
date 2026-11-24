@@ -20,45 +20,6 @@ const Footer = ({ onNavigate }) => {
   return (
     <footer className="nuance-footer-wrapper" role="contentinfo">
       <div className="nuance-section-container">
-        {/* Nuance Large Callout Banner */}
-        <div className="nuance-footer-banner-card">
-          <div className="corner-bracket corner-tl" aria-hidden="true" />
-          <div className="corner-bracket corner-tr" aria-hidden="true" />
-          <div className="corner-bracket corner-bl" aria-hidden="true" />
-          <div className="corner-bracket corner-br" aria-hidden="true" />
-
-          <div className="footer-callout-inner">
-            <span className="nuance-micro-badge">GET IN TOUCH</span>
-            <h3 className="footer-headline-text">
-              Ready to elevate your engineering <em>experience</em>?
-            </h3>
-            <p className="footer-lead-text">
-              Whether you are hiring for full-stack engineering, AI/ML development, or technical problem-solving, let&apos;s build software that makes an impact.
-            </p>
-
-            <div className="footer-actions-row">
-              <a
-                href="#contact"
-                onClick={(e) => handleNav('contact', e)}
-                className="nuance-cta-btn-dark"
-              >
-                <span>Initiate Conversation</span>
-                <span className="cta-arrow" aria-hidden="true">↗</span>
-              </a>
-
-              <a
-                href="/ASHWIN_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nuance-cta-btn-outline"
-              >
-                <span>Download Resume</span>
-                <span className="cta-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
         {/* Footer Navigation & Brand Row */}
         <div className="nuance-footer-meta-row">
           <div className="footer-identity-col">
