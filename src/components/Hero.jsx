@@ -76,7 +76,8 @@ const Hero = ({ onNavigate }) => {
             <div className="nuance-hero-role-row">
               <span className="nuance-role-badge">
                 <span className="nuance-green-dot" aria-hidden="true" />
-                <span>MCA Graduate | Aspiring Software Engineer</span>
+                <span>
+                  <h5>MCA Graduate | Aspiring Software Engineer</h5></span>
               </span>
             </div>
 
