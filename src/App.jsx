@@ -7,13 +7,12 @@ import CustomCursor from './components/CustomCursor';
 import BackgroundAura from './components/BackgroundAura';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Code-split below-the-fold sections for instant paint & optimal Core Web Vitals
+// Code-split below-the-fold sections
 const About = lazy(() => import('./components/About'));
 const Services = lazy(() => import('./components/Services'));
 const Projects = lazy(() => import('./components/Projects'));
 const Education = lazy(() => import('./components/Education'));
 const Skills = lazy(() => import('./components/Skills'));
-const FAQ = lazy(() => import('./components/FAQ'));
 const Contact = lazy(() => import('./components/Contact'));
 
 const SECTIONS = [
@@ -21,9 +20,8 @@ const SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'What I Do' },
   { id: 'works', label: 'Works' },
-  { id: 'bento', label: 'Process' },
-  { id: 'design-tools', label: 'Expertise' },
-  { id: 'faq', label: 'FAQ' },
+  { id: 'bento', label: 'Education' },
+  { id: 'design-tools', label: 'Skills' },
   { id: 'contact', label: 'Contact' }
 ];
 
@@ -48,16 +46,28 @@ const SectionFallback = () => (
 function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [showBackToTop, setShowBackToTop] = useState(false);
-
-  // Set Nuance Theme
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'nuance');
+  const [theme, setTheme] = useState(() => {
     try {
-      localStorage.setItem('portfolio-theme', 'nuance');
+      return localStorage.getItem('portfolio-theme') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  // Apply theme to document
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+    try {
+      localStorage.setItem('portfolio-theme', theme);
     } catch {
       // Ignore in private browsing
     }
-  }, []);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
+  };
 
   // Scroll spy to highlight active nav link based on scroll position
   useEffect(() => {
@@ -99,15 +109,17 @@ function App() {
       <CustomCursor />
       <BackgroundAura />
 
-      {/* Nuance Sticky Header */}
+      {/* Nuance Sticky Header with Dark Theme Toggle */}
       <Header
         currentPage={activeSection}
         onNavigate={navigateTo}
         pages={SECTIONS}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main id="main-content" tabIndex="-1" className="nuance-main-canvas" style={{ outline: 'none' }}>
-        {/* Exact Nuance Hero */}
+        {/* Exact Nuance Hero with Typewriter & Tile Reveal */}
         <Hero onNavigate={navigateTo} />
 
         {/* Marquee Ticker */}
@@ -123,16 +135,13 @@ function App() {
           {/* Selected Works */}
           <Projects />
 
-          {/* Bento: Academic Journey & Software Engineering Lifecycle */}
+          {/* Redesigned Education & Process Section */}
           <Education />
 
-          {/* Expertise / Skills (Zero Percentages) */}
+          {/* Technical Skills & Expertise (Zero Percentages) */}
           <Skills />
 
-          {/* FAQ Accordion */}
-          <FAQ />
-
-          {/* Contact Form */}
+          {/* Redesigned Contact Section */}
           <Contact />
         </Suspense>
       </main>

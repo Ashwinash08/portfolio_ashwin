@@ -8,31 +8,36 @@ const ENGINEERING_STEPS = [
     step: '01',
     title: 'Discover',
     tagline: 'Analysis & Feasibility',
-    desc: 'Unpacking problem statements, gathering requirements, and analyzing system constraints before writing a single line of code.'
+    desc: 'Unpacking problem statements, user requirements, and system constraints before writing a single line of code.',
+    deliverables: ['System Scope & Goals', 'Tech Stack Selection', 'Feasibility Assessment']
   },
   {
     step: '02',
     title: 'Architect',
     tagline: 'System & Schema Design',
-    desc: 'Structuring modular component hierarchies, database normalization, REST API contracts, and state management flow.'
+    desc: 'Structuring modular component hierarchies, database normalization, RESTful API contracts, and scalable data flows.',
+    deliverables: ['Component Architecture', 'Database Schema (PostgreSQL/MongoDB)', 'API Contracts']
   },
   {
     step: '03',
     title: 'Develop',
-    tagline: 'Clean Code & Full-Stack Implementation',
-    desc: 'Building responsive React interfaces, secure Django/Node backends, and integrating robust AI/ML inference pipelines.'
+    tagline: 'Clean Code & Implementation',
+    desc: 'Building responsive React interfaces, secure Django/Node backends, and integrating robust AI/ML inference pipelines.',
+    deliverables: ['Type-Safe Full Stack', 'AI Model Integration', 'REST APIs & WebSockets']
   },
   {
     step: '04',
     title: 'Validate',
     tagline: 'Testing & Optimization',
-    desc: 'Rigorous validation through API endpoint testing, performance profiling, responsive cross-device audits, and debugging.'
+    desc: 'Rigorous validation through API endpoint testing, performance profiling, responsive cross-device audits, and debugging.',
+    deliverables: ['Unit & Integration Tests', 'Lighthouse 95+ Audit', 'Cross-Device Responsiveness']
   },
   {
     step: '05',
     title: 'Deploy',
     tagline: 'Containerization & Delivery',
-    desc: 'Packaging environments with Docker, automating deployment workflows, and delivering zero-downtime production software.'
+    desc: 'Packaging runtime environments with Docker, setting up CI/CD automation, and ensuring zero-downtime production builds.',
+    deliverables: ['Docker Containers', 'CI/CD Pipeline', 'Production Monitoring']
   }
 ];
 
@@ -55,7 +60,7 @@ const Education = () => {
           </p>
         </div>
 
-        {/* Bento Grid: Academic Journey on Left | Engineering Lifecycle on Right */}
+        {/* Bento Grid: Academic Milestones on Left | Engineering Lifecycle on Right */}
         <div className="nuance-bento-layout">
           {/* Left Column: Academic Credentials */}
           <div className="bento-column-left">
@@ -67,41 +72,65 @@ const Education = () => {
             <div className="bento-edu-cards-stack">
               {educationData.map((item, index) => {
                 const isPursuing = item.status === 'Pursuing';
+                const hasBoth = Boolean(item.gradeType === 'CGPA' && item.percentage);
+
                 return (
                   <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 15 }}
+                    key={item.degree}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.35, delay: index * 0.08 }}
                   >
                     <SpotlightCard
                       className="bento-edu-card"
-                      spotlightColor="rgba(0, 168, 37, 0.08)"
+                      spotlightColor="var(--card-hover-glow)"
                     >
                       <div className="corner-bracket corner-tl" aria-hidden="true" />
                       <div className="corner-bracket corner-tr" aria-hidden="true" />
                       <div className="corner-bracket corner-bl" aria-hidden="true" />
                       <div className="corner-bracket corner-br" aria-hidden="true" />
 
+                      {/* Top Info Row */}
                       <div className="edu-top-flex">
-                        <div className="edu-icon-container">{item.icon}</div>
+                        <div className="edu-icon-container" aria-hidden="true">
+                          {item.icon}
+                        </div>
                         <div className="edu-info-group">
                           <div className="edu-heading-row">
                             <h4 className="edu-degree-heading">{item.degree}</h4>
-                            {isPursuing && <span className="edu-current-badge">CURRENT</span>}
+                            {isPursuing && <span className="edu-current-badge">PURSUING</span>}
                           </div>
                           <span className="edu-college-name">{item.institution}</span>
                         </div>
                       </div>
 
+                      {/* CGPA AND PERCENTAGE ON THE NEXT LINE (Strictly separate line) */}
+                      <div className="edu-scores-next-line">
+                        {hasBoth ? (
+                          <>
+                            <div className="edu-score-chip">
+                              <span className="score-type-label">CGPA:</span>
+                              <span className="score-value-bold">{item.score}</span>
+                            </div>
+                            <div className="edu-score-chip">
+                              <span className="score-type-label">Percentage:</span>
+                              <span className="score-value-bold">{item.percentage}</span>
+                            </div>
+                          </>
+                        ) : (
+                          <div className="edu-score-chip">
+                            <span className="score-type-label">Score:</span>
+                            <span className="score-value-bold">{item.score}</span>
+                          </div>
+                        )}
+                      </div>
+
                       <div className="edu-card-divider-line" />
 
+                      {/* Card Bottom Meta */}
                       <div className="edu-bottom-flex">
-                        <div className="edu-score-chip">
-                          <span className="score-type-label">{item.gradeType}:</span>
-                          <span className="score-value-bold">{item.score}</span>
-                        </div>
+                        <span className="edu-meta-field">Computer Science &amp; Engineering</span>
                         <span className="edu-period-badge">{item.period}</span>
                       </div>
                     </SpotlightCard>
@@ -125,13 +154,16 @@ const Education = () => {
               <div className="corner-bracket corner-bl" aria-hidden="true" />
               <div className="corner-bracket corner-br" aria-hidden="true" />
 
-              <div className="stepper-buttons-row">
+              <div className="stepper-buttons-row" role="tablist" aria-label="Software engineering phases">
                 {ENGINEERING_STEPS.map((s, idx) => (
                   <button
                     key={s.step}
+                    role="tab"
+                    id={`phase-tab-${s.step}`}
+                    aria-selected={activeStep === idx}
+                    aria-controls={`phase-panel-${s.step}`}
                     onClick={() => setActiveStep(idx)}
                     className={`stepper-btn-chip ${activeStep === idx ? 'active' : ''}`}
-                    aria-label={`Select phase ${s.step}: ${s.title}`}
                   >
                     <span className="chip-phase-num">{s.step}</span>
                     <span className="chip-phase-label">{s.title}</span>
@@ -140,17 +172,33 @@ const Education = () => {
               </div>
 
               {/* Active Step Details */}
-              <div className="stepper-active-box">
+              <div
+                id={`phase-panel-${ENGINEERING_STEPS[activeStep].step}`}
+                role="tabpanel"
+                aria-labelledby={`phase-tab-${ENGINEERING_STEPS[activeStep].step}`}
+                className="stepper-active-box"
+              >
                 <div className="stepper-meta-row">
                   <span className="phase-indicator">PHASE {ENGINEERING_STEPS[activeStep].step}</span>
                   <span className="phase-tagline">{ENGINEERING_STEPS[activeStep].tagline}</span>
                 </div>
                 <h4 className="active-phase-title">{ENGINEERING_STEPS[activeStep].title}</h4>
                 <p className="active-phase-desc">{ENGINEERING_STEPS[activeStep].desc}</p>
+
+                <div className="stepper-deliverables-wrap">
+                  <span className="deliverables-heading">Key Deliverables:</span>
+                  <div className="deliverables-chips-row">
+                    {ENGINEERING_STEPS[activeStep].deliverables.map((item) => (
+                      <span key={item} className="deliverable-chip">
+                        ✓ {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Craftsmanship Philosophy Card (Directly from Nuance) */}
+            {/* Craftsmanship Philosophy Card (Nuance Exact) */}
             <div className="nuance-craft-card">
               <div className="corner-bracket corner-tl" aria-hidden="true" />
               <div className="corner-bracket corner-tr" aria-hidden="true" />

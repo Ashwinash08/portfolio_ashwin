@@ -40,7 +40,7 @@ const Skills = () => {
         {/* Nuance Section Header */}
         <div className="nuance-section-header">
           <div className="nuance-badge-wrap">
-            <span className="nuance-micro-badge">EXPERTISE</span>
+            <span className="nuance-micro-badge">SKILLS</span>
           </div>
           <h2 id="skills-title" className="nuance-editorial-title">
             I&apos;m highly skilled in the <em>technologies</em> that matter.

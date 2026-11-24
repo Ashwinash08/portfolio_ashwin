@@ -76,9 +76,8 @@ const Footer = ({ onNavigate }) => {
               { id: 'about', label: 'About' },
               { id: 'services', label: 'What I Do' },
               { id: 'works', label: 'Works' },
-              { id: 'bento', label: 'Process' },
-              { id: 'design-tools', label: 'Expertise' },
-              { id: 'faq', label: 'FAQ' },
+              { id: 'bento', label: 'Education' },
+              { id: 'design-tools', label: 'Skills' },
               { id: 'contact', label: 'Contact' }
             ].map((link) => (
               <a

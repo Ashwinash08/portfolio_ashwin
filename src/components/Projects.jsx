@@ -44,10 +44,10 @@ const Projects = () => {
         {/* Nuance Section Header */}
         <div className="nuance-section-header">
           <div className="nuance-badge-wrap">
-            <span className="nuance-micro-badge">PORTFOLIO</span>
+            <span className="nuance-micro-badge">PROJECTS</span>
           </div>
           <h2 id="works-title" className="nuance-editorial-title">
-            Selected Works
+            Selected Projects
           </h2>
           <p className="nuance-editorial-sub">
             A curated selection of software platforms, machine learning forecast systems, and cryptographic provenance platforms.
