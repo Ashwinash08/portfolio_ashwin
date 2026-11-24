@@ -957,7 +957,6 @@ img, svg, video {
 }
 
 .work-visual-banner {
-  cursor: pointer;
   border-radius: 8px;
   overflow: hidden;
   margin-bottom: 18px;
