@@ -129,7 +129,6 @@ const Header = ({ currentPage = 'hero', onNavigate, pages = [], theme = 'dark', 
               aria-label="View Resume PDF"
             >
               <span>Resume</span>
-              <span className="cta-arrow" aria-hidden="true">↗</span>
             </a>
 
             {/* Mobile Hamburger Button */}
@@ -228,7 +227,6 @@ const Header = ({ currentPage = 'hero', onNavigate, pages = [], theme = 'dark', 
                       className={`drawer-nav-item ${isActive ? 'active' : ''}`}
                     >
                       <span>{link.label}</span>
-                      <span className="cta-arrow">↗</span>
                     </button>
                   );
                 })}
@@ -243,7 +241,6 @@ const Header = ({ currentPage = 'hero', onNavigate, pages = [], theme = 'dark', 
                   style={{ width: '100%', justifyContent: 'center' }}
                 >
                   <span>Download Resume PDF</span>
-                  <span className="cta-arrow" aria-hidden="true">↗</span>
                 </a>
               </div>
             </motion.div>

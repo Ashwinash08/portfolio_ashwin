@@ -124,7 +124,6 @@ const Hero = ({ onNavigate }) => {
                 aria-label="View Selected Works"
               >
                 <span>View Works</span>
-                <span className="cta-arrow" aria-hidden="true">↗</span>
               </button>
             </div>
           </div>

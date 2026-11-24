@@ -95,7 +95,6 @@ const About = () => {
                 aria-label="Download Ashwin E Resume PDF"
               >
                 <span>Download Resume</span>
-                <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>

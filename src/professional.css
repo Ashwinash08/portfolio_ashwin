@@ -486,18 +486,6 @@ img, svg, video {
   transform: translateY(-2px);
 }
 
-.cta-arrow {
-  display: inline-block;
-  transition: transform 0.2s ease;
-  font-weight: 800;
-}
-
-.nuance-cta-btn-dark:hover .cta-arrow,
-.nuance-cta-btn-outline:hover .cta-arrow,
-.nuance-header-cta:hover .cta-arrow {
-  transform: translate(2px, -2px);
-}
-
 .nuance-metrics-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

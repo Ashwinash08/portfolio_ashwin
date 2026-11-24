@@ -58,7 +58,6 @@ const Footer = ({ onNavigate }) => {
             aria-label="Back to top of page"
           >
             <span>Back to top</span>
-            <span className="cta-arrow" aria-hidden="true">↑</span>
           </button>
         </div>
 
@@ -67,7 +66,7 @@ const Footer = ({ onNavigate }) => {
           <span className="copyright-label">
             © {currentYear} Ashwin E. Designed &amp; engineered in the Nuance architectural aesthetic.
           </span>
-          <span className="location-chip">📍 Bangalore, Karnataka, India</span>
+          <span className="location-chip">Bangalore, Karnataka, India</span>
         </div>
       </div>
     </footer>

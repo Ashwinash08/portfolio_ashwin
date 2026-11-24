@@ -284,7 +284,6 @@ const Contact = () => {
                           aria-label={`Open ${ch.label}`}
                         >
                           <span>{ch.actionLabel}</span>
-                          <span className="cta-arrow" aria-hidden="true">↗</span>
                         </a>
                       </div>
                     </div>
@@ -399,7 +398,6 @@ const Contact = () => {
                   className="nuance-form-submit-btn"
                 >
                   <span>{isSubmitting ? 'Transmitting Message...' : 'Transmit Inquiry'}</span>
-                  <span className="cta-arrow" aria-hidden="true">↗</span>
                 </button>
 
                 {statusMessage && (
@@ -409,7 +407,7 @@ const Contact = () => {
                     animate={{ opacity: 1, y: 0 }}
                     className={`form-status-alert ${submitStatus}`}
                   >
-                    {submitStatus === 'success' ? '✓ ' : '⚠️ '}
+                    {submitStatus === 'success' ? '✓ ' : '! '}
                     {statusMessage}
                   </motion.div>
                 )}

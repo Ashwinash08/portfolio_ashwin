@@ -105,7 +105,6 @@ const Projects = () => {
                           aria-label={`Live demo for ${project.title}`}
                         >
                           <span>Live Demo</span>
-                          <span className="cta-arrow" aria-hidden="true">↗</span>
                         </a>
                       )}
 
@@ -117,7 +116,6 @@ const Projects = () => {
                         aria-label={`Source code on GitHub for ${project.title}`}
                       >
                         <span>Source Code</span>
-                        <span className="cta-arrow" aria-hidden="true">↗</span>
                       </a>
                     </div>
                   </div>
