@@ -7,24 +7,22 @@ import CustomCursor from './components/CustomCursor';
 import BackgroundAura from './components/BackgroundAura';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Code-split below-the-fold sections for instant initial paint & optimal performance
+// Code-split below-the-fold sections for instant paint & optimal Core Web Vitals
 const About = lazy(() => import('./components/About'));
 const Services = lazy(() => import('./components/Services'));
 const Projects = lazy(() => import('./components/Projects'));
 const Education = lazy(() => import('./components/Education'));
 const Skills = lazy(() => import('./components/Skills'));
-const Experience = lazy(() => import('./components/Experience'));
 const FAQ = lazy(() => import('./components/FAQ'));
 const Contact = lazy(() => import('./components/Contact'));
 
 const SECTIONS = [
-  { id: 'home', label: 'Home' },
+  { id: 'hero', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'services', label: 'What I Do' },
-  { id: 'projects', label: 'Works' },
-  { id: 'education', label: 'Education' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'works', label: 'Works' },
+  { id: 'bento', label: 'Process' },
+  { id: 'design-tools', label: 'Expertise' },
   { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' }
 ];
@@ -32,33 +30,32 @@ const SECTIONS = [
 const SectionFallback = () => (
   <div
     style={{
-      minHeight: '240px',
+      minHeight: '220px',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      color: 'var(--text-muted)',
-      fontSize: 'var(--fs-sm)',
+      color: 'var(--text-muted, #767777)',
+      fontSize: '0.88rem',
       fontFamily: 'var(--font-mono)'
     }}
     aria-hidden="true"
   >
-    <div className="radar-dot" style={{ width: '8px', height: '8px', marginRight: '8px' }} />
+    <div className="nuance-green-dot" style={{ marginRight: '8px' }} />
     Loading section...
   </div>
 );
 
 function App() {
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('hero');
   const [showBackToTop, setShowBackToTop] = useState(false);
 
-  // Enforce Electric Cyber Blue Dark Theme permanently
+  // Set Nuance Theme
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    document.documentElement.style.colorScheme = 'dark';
+    document.documentElement.setAttribute('data-theme', 'nuance');
     try {
-      localStorage.setItem('portfolio-theme', 'dark');
+      localStorage.setItem('portfolio-theme', 'nuance');
     } catch {
-      // Ignore storage errors in private browsing
+      // Ignore in private browsing
     }
   }, []);
 
@@ -94,8 +91,7 @@ function App() {
   };
 
   return (
-    <>
-      {/* Skip to Main Content Link for Keyboard and Screen Reader Accessibility */}
+    <div className="nuance-app-wrapper">
       <a href="#main-content" className="skip-to-content">
         Skip to main content
       </a>
@@ -103,18 +99,18 @@ function App() {
       <CustomCursor />
       <BackgroundAura />
 
-      {/* Nuance Clean Top Navigation */}
+      {/* Nuance Sticky Header */}
       <Header
         currentPage={activeSection}
         onNavigate={navigateTo}
         pages={SECTIONS}
       />
 
-      <main id="main-content" tabIndex="-1" style={{ position: 'relative', zIndex: 1, outline: 'none' }}>
-        {/* Editorial Split Hero Section */}
+      <main id="main-content" tabIndex="-1" className="nuance-main-canvas" style={{ outline: 'none' }}>
+        {/* Exact Nuance Hero */}
         <Hero onNavigate={navigateTo} />
 
-        {/* Continuous Flowing Marquee Ticker */}
+        {/* Marquee Ticker */}
         <MarqueeTicker />
 
         <Suspense fallback={<SectionFallback />}>
@@ -124,27 +120,24 @@ function App() {
           {/* What I Do / Services Grid */}
           <Services />
 
-          {/* Selected Works / Projects Showcase */}
+          {/* Selected Works */}
           <Projects />
 
-          {/* Academic Journey & Engineering Process Bento */}
+          {/* Bento: Academic Journey & Software Engineering Lifecycle */}
           <Education />
 
-          {/* Technical Skills & Expertise (Zero Percentages) */}
+          {/* Expertise / Skills (Zero Percentages) */}
           <Skills />
 
-          {/* Internship & Experience */}
-          <Experience />
-
-          {/* Frequently Asked Questions */}
+          {/* FAQ Accordion */}
           <FAQ />
 
-          {/* Contact / Inquiries */}
+          {/* Contact Form */}
           <Contact />
         </Suspense>
       </main>
 
-      {/* Editorial Footer */}
+      {/* Nuance Footer */}
       <Footer onNavigate={navigateTo} />
 
       {/* Floating Back to Top Button */}
@@ -169,7 +162,7 @@ function App() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }
 

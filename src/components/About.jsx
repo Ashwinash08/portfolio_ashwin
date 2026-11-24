@@ -6,7 +6,7 @@ const ABOUT_PILLARS = [
   {
     num: '01',
     title: 'Academic Excellence',
-    desc: 'Maintaining an 8.5 CGPA in Master of Computer Applications at East Point College, Bangalore, with deep foundations in data structures, algorithms, and database systems.'
+    desc: 'Maintaining an 8.5 CGPA in Master of Computer Applications at East Point College of Higher Education, Bangalore, with deep foundations in data structures, algorithms, and database systems.'
   },
   {
     num: '02',
@@ -22,98 +22,84 @@ const ABOUT_PILLARS = [
 
 const About = () => {
   return (
-    <section id="about" aria-labelledby="about-title" className="section" style={{ position: 'relative' }}>
-      <div className="container">
+    <section id="about" aria-labelledby="about-title" className="nuance-section">
+      <div className="nuance-section-container">
         {/* Nuance Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          style={{ marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)' }}
-        >
-          <div className="nuance-badge-row">
-            <span className="nuance-section-badge">ABOUT ASHWIN</span>
+        <div className="nuance-section-header">
+          <div className="nuance-badge-wrap">
+            <span className="nuance-micro-badge">ABOUT ASHWIN</span>
           </div>
-          <h2 id="about-title" className="nuance-section-title">
+          <h2 id="about-title" className="nuance-editorial-title">
             Engineering software with <em>craft</em>, precision, and purpose.
           </h2>
-          <p className="nuance-section-subtitle">
-            I am currently in the final semester of my MCA at East Point College of Higher Education, Bangalore, actively seeking software developer roles where I can deliver production value.
+          <p className="nuance-editorial-sub">
+            I am currently in the final semester of my MCA at East Point College, Bangalore, actively seeking software developer roles where I can deliver production value.
           </p>
-        </motion.div>
+        </div>
 
         {/* 3 Pillars Grid */}
-        <div className="about-pillars-grid">
+        <div className="nuance-about-grid">
           {ABOUT_PILLARS.map((pillar, idx) => (
             <motion.div
               key={pillar.num}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
               style={{ height: '100%' }}
             >
               <SpotlightCard
-                className="about-pillar-card nuance-corner-card"
-                spotlightColor="rgba(0, 210, 255, 0.16)"
+                className="about-pillar-card"
+                spotlightColor="rgba(0, 168, 37, 0.08)"
               >
                 <div className="corner-bracket corner-tl" aria-hidden="true" />
                 <div className="corner-bracket corner-tr" aria-hidden="true" />
                 <div className="corner-bracket corner-bl" aria-hidden="true" />
                 <div className="corner-bracket corner-br" aria-hidden="true" />
 
-                <div className="pillar-header">
-                  <span className="pillar-num">{pillar.num}</span>
-                  <span className="pillar-dot">✦</span>
+                <div className="pillar-header-row">
+                  <span className="pillar-num-badge">{pillar.num}</span>
+                  <span className="pillar-sparkle">✦</span>
                 </div>
-                <h3 className="pillar-title">{pillar.title}</h3>
-                <p className="pillar-desc">{pillar.desc}</p>
+                <h3 className="pillar-title-text">{pillar.title}</h3>
+                <p className="pillar-desc-text">{pillar.desc}</p>
               </SpotlightCard>
             </motion.div>
           ))}
         </div>
 
-        {/* Status Callout Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.2 }}
-          style={{ marginTop: '1.5rem' }}
-        >
-          <div className="about-status-banner nuance-corner-card">
-            <div className="corner-bracket corner-tl" aria-hidden="true" />
-            <div className="corner-bracket corner-tr" aria-hidden="true" />
-            <div className="corner-bracket corner-bl" aria-hidden="true" />
-            <div className="corner-bracket corner-br" aria-hidden="true" />
+        {/* Status Callout Banner */}
+        <div className="about-status-strip">
+          <div className="corner-bracket corner-tl" aria-hidden="true" />
+          <div className="corner-bracket corner-tr" aria-hidden="true" />
+          <div className="corner-bracket corner-bl" aria-hidden="true" />
+          <div className="corner-bracket corner-br" aria-hidden="true" />
 
-            <div className="status-banner-content">
-              <div className="status-banner-left">
-                <span className="nuance-status-pill">
-                  <span className="radar-dot" style={{ width: '7px', height: '7px' }} />
-                  <span>IMMEDIATE AVAILABILITY</span>
-                </span>
-                <p className="status-banner-text">
-                  Open to full-time Software Developer, Full-Stack Engineer, and AI/ML Associate opportunities across Bangalore or remote teams globally.
-                </p>
-              </div>
+          <div className="status-strip-inner">
+            <div className="status-strip-text-col">
+              <span className="nuance-role-badge">
+                <span className="nuance-green-dot" aria-hidden="true" />
+                <span>IMMEDIATE AVAILABILITY</span>
+              </span>
+              <p className="status-strip-lead">
+                Actively seeking full-time Software Developer, Full-Stack Engineer, and AI/ML Associate opportunities across Bangalore or global remote teams.
+              </p>
+            </div>
 
-              <div className="status-banner-right">
-                <a
-                  href="/ASHWIN_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nuance-btn-primary"
-                  aria-label="Download Ashwin E Resume"
-                >
-                  <span>Download Resume</span>
-                  <span className="btn-arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
+            <div className="status-strip-cta-col">
+              <a
+                href="/ASHWIN_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nuance-cta-btn-dark"
+                aria-label="Download Ashwin E Resume PDF"
+              >
+                <span>Download Resume</span>
+                <span className="cta-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

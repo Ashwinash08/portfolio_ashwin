@@ -1,16 +1,57 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import ashwinProfile from '../assets/ashwin-profile.jpg';
 
+const ROTATING_PHRASES = [
+  'delivers impact.',
+  'scales effortlessly.',
+  'solves real problems.',
+  'creates enduring value.'
+];
+
 const METRICS = [
-  { value: '8.5', label: 'CGPA in MCA', sub: 'East Point College' },
-  { value: '5+', label: 'Projects Shipped', sub: 'Full-Stack & AI/ML' },
-  { value: '2026', label: 'Graduating Class', sub: 'Available to Join' },
-  { value: '100%', label: 'Code Quality', sub: 'Clean Architecture' }
+  { value: '8.5', label: 'CGPA', sub: 'East Point College' },
+  { value: '5+', label: 'Projects', sub: 'Full-Stack & AI/ML' },
+  { value: '2026', label: 'Grad Class', sub: 'Available to Join' }
 ];
 
 const Hero = ({ onNavigate }) => {
+  const [currentPhraseIdx, setCurrentPhraseIdx] = useState(0);
+  const [displayedText, setDisplayedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
   const [imgError, setImgError] = useState(false);
+
+  // Exact Nuance Typewriter Animation Loop
+  useEffect(() => {
+    const fullText = ROTATING_PHRASES[currentPhraseIdx];
+    let timeout;
+
+    if (!isDeleting) {
+      if (displayedText.length < fullText.length) {
+        timeout = setTimeout(() => {
+          setDisplayedText(fullText.slice(0, displayedText.length + 1));
+        }, 75);
+      } else {
+        // Pause at complete word before backspacing
+        timeout = setTimeout(() => {
+          setIsDeleting(true);
+        }, 2200);
+      }
+    } else {
+      if (displayedText.length > 0) {
+        timeout = setTimeout(() => {
+          setDisplayedText(fullText.slice(0, displayedText.length - 1));
+        }, 40);
+      } else {
+        timeout = setTimeout(() => {
+          setIsDeleting(false);
+          setCurrentPhraseIdx((prev) => (prev + 1) % ROTATING_PHRASES.length);
+        }, 300);
+      }
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayedText, isDeleting, currentPhraseIdx]);
 
   const handleNav = (pageId) => {
     if (onNavigate) {
@@ -21,135 +62,135 @@ const Hero = ({ onNavigate }) => {
     }
   };
 
+  // Generate 100 tiles (10x10) for Nuance portrait grid reveal
+  const tiles = Array.from({ length: 100 }, (_, i) => {
+    // Deterministic pseudo-random delay based on tile index
+    const delay = ((i * 37) % 70) / 100;
+    return delay;
+  });
+
   return (
-    <section
-      id="home"
-      aria-labelledby="hero-title"
-      className="hero-section"
-      style={{
-        position: 'relative',
-        paddingTop: 'clamp(1rem, 2.5vw, 2.5rem)',
-        paddingBottom: 'clamp(1.5rem, 3vw, 3rem)',
-        overflow: 'hidden'
-      }}
-    >
-      <div className="container">
-        {/* Nuance Architectural Hero Container */}
-        <div className="nuance-hero-container">
-          <div className="nuance-hero-grid">
-            {/* Left Column: Editorial Headline & Identity */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="nuance-hero-content"
-            >
-              {/* Availability Status Badge */}
-              <div className="hero-status-row">
-                <span className="nuance-status-pill">
-                  <span className="radar-dot" style={{ width: '8px', height: '8px' }} />
-                  <span>AVAILABLE FOR FULL-TIME & INTERNSHIP ROLES</span>
-                </span>
-              </div>
+    <header id="hero" className="nuance-hero-section">
+      <div className="nuance-hero-wrap">
+        {/* Left Column: Hero Text & Typewriter */}
+        <div className="nuance-hero-left">
+          <div className="nuance-hero-text">
+            {/* Top Pill / Role Label */}
+            <div className="nuance-hero-role-row">
+              <span className="nuance-role-badge">
+                <span className="nuance-green-dot" aria-hidden="true" />
+                <span>Full-Stack &amp; AI Developer</span>
+              </span>
+            </div>
 
-              {/* Editorial Large Headline (Merriweather Serif) */}
-              <h1 id="hero-title" className="nuance-hero-heading">
-                I build <span className="nuance-italic-accent">software</span> that delivers measurable{' '}
-                <span className="nuance-gradient-accent">impact</span>.
+            {/* Typewriter Heading */}
+            <div className="nuance-hero-title-stack">
+              <h1 className="nuance-hero-eyebrow">
+                Ashwin E
               </h1>
+              <h2 className="nuance-typewriter-heading">
+                <span>I build software that </span>
+                <span className="nuance-typewriter-text">{displayedText}</span>
+                <span className="nuance-blinking-cursor" aria-hidden="true">|</span>
+              </h2>
+            </div>
 
-              {/* Sub-headline / Identity Lead */}
-              <p className="nuance-hero-lead">
-                Hello, I&apos;m <strong>Ashwin E</strong> — a final-semester MCA student at{' '}
-                <strong>East Point College of Higher Education, Bangalore</strong>. I architect production-grade web systems
-                with React, Python, and Django, and engineer practical AI/ML solutions built for scale and performance.
-              </p>
+            {/* Lead Description */}
+            <p className="nuance-hero-paragraph">
+              Final-semester MCA student at <strong>East Point College of Higher Education, Bangalore (8.5 CGPA)</strong>.
+              I architect production-grade web systems with React, Python, and Django, and engineer practical AI/ML solutions built for scale and enduring performance.
+            </p>
 
-              {/* CTA Action Buttons */}
-              <div className="nuance-hero-actions">
-                <button
-                  onClick={() => handleNav('projects')}
-                  className="nuance-btn-primary"
-                  aria-label="View Selected Projects"
-                >
-                  <span>Explore Selected Works</span>
-                  <span className="btn-arrow" aria-hidden="true">↗</span>
-                </button>
+            {/* Download Resume / Explore CTA */}
+            <div className="nuance-hero-cta-group">
+              <a
+                href="/ASHWIN_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nuance-cta-btn-dark"
+                aria-label="Download Ashwin E Resume"
+              >
+                <span>Download Resume</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </a>
 
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNav('contact');
-                  }}
-                  className="nuance-btn-ghost"
-                  aria-label="Contact Ashwin E"
-                >
-                  <span>Get in Touch</span>
-                  <span className="btn-arrow" aria-hidden="true">↗</span>
-                </a>
+              <button
+                onClick={() => handleNav('works')}
+                className="nuance-cta-btn-outline"
+                aria-label="View Selected Works"
+              >
+                <span>View Works</span>
+                <span className="cta-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Metrics Row (Nuance exact 3-box metrics with borders) */}
+          <div className="nuance-metrics-row">
+            {METRICS.map((m, i) => (
+              <div key={i} className="nuance-metric-box">
+                <span className="metric-val">{m.value}</span>
+                <span className="metric-tag">{m.label}</span>
+                <span className="metric-subtext">{m.sub}</span>
               </div>
+            ))}
+          </div>
+        </div>
 
-              {/* Metrics Strip (Space Grotesk typography) */}
-              <div className="nuance-metrics-strip">
-                {METRICS.map((metric, idx) => (
-                  <div key={idx} className="nuance-metric-card">
-                    <span className="metric-number">{metric.value}</span>
-                    <span className="metric-label">{metric.label}</span>
-                    <span className="metric-sub">{metric.sub}</span>
-                  </div>
+        {/* Right Column: Hero Portrait with Nuance 10x10 Tile Reveal & Corner Brackets */}
+        <div className="nuance-hero-right">
+          <div className="nuance-portrait-container">
+            {/* Architectural Corner Brackets */}
+            <div className="corner-bracket corner-tl" aria-hidden="true" />
+            <div className="corner-bracket corner-tr" aria-hidden="true" />
+            <div className="corner-bracket corner-bl" aria-hidden="true" />
+            <div className="corner-bracket corner-br" aria-hidden="true" />
+
+            <div className="portrait-inner-frame">
+              {!imgError ? (
+                <img
+                  src={ashwinProfile}
+                  alt="Ashwin E - Full Stack & AI Software Developer"
+                  className="portrait-photo"
+                  onError={() => setImgError(true)}
+                  width="440"
+                  height="520"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              ) : (
+                <div className="portrait-fallback-box">
+                  <span className="fallback-initial">AE</span>
+                </div>
+              )}
+
+              {/* Nuance Exact 10x10 Grid Tile Reveal Animation */}
+              <div className="nuance-tile-grid-overlay" aria-hidden="true">
+                {tiles.map((delay, idx) => (
+                  <div
+                    key={idx}
+                    className="tile-pixel"
+                    style={{
+                      transitionDelay: `${delay}s`
+                    }}
+                  />
                 ))}
               </div>
-            </motion.div>
 
-            {/* Right Column: Architectural Photo Frame with Corner Brackets */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="nuance-hero-portrait-col"
-            >
-              <div className="nuance-portrait-card">
-                {/* Nuance Architectural Corner Brackets */}
-                <div className="corner-bracket corner-tl" aria-hidden="true" />
-                <div className="corner-bracket corner-tr" aria-hidden="true" />
-                <div className="corner-bracket corner-bl" aria-hidden="true" />
-                <div className="corner-bracket corner-br" aria-hidden="true" />
-
-                <div className="portrait-image-wrapper">
-                  {!imgError ? (
-                    <img
-                      src={ashwinProfile}
-                      alt="Ashwin E - Full Stack & AI/ML Software Developer"
-                      className="portrait-img"
-                      onError={() => setImgError(true)}
-                      width="380"
-                      height="460"
-                      loading="eager"
-                      fetchPriority="high"
-                    />
-                  ) : (
-                    <div className="portrait-fallback">
-                      <span className="fallback-initials">AE</span>
-                      <span className="fallback-name">Ashwin E</span>
-                    </div>
-                  )}
-
-                  {/* Glassmorphic Overlay Badge */}
-                  <div className="portrait-floating-tag">
-                    <span className="radar-dot" style={{ width: '7px', height: '7px' }} />
-                    <div className="tag-text-block">
-                      <span className="tag-title">Ashwin E</span>
-                      <span className="tag-subtitle">Software &amp; AI Engineer • MCA 2026</span>
-                    </div>
-                  </div>
-                </div>
+              {/* Floating Status Pill */}
+              <div className="portrait-bottom-pill">
+                <span className="nuance-green-dot" aria-hidden="true" />
+                <span className="pill-text">Available for Opportunities</span>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </header>
   );
 };
 

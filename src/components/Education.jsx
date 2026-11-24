@@ -37,78 +37,72 @@ const ENGINEERING_STEPS = [
 ];
 
 const Education = () => {
-  const [activeStep, setActiveStep] = useState(2); // default to 'Develop'
+  const [activeStep, setActiveStep] = useState(2); // default to Phase 03: Develop
 
   return (
-    <section id="education" aria-labelledby="education-title" className="section" style={{ position: 'relative' }}>
-      <div className="container">
+    <section id="bento" aria-labelledby="education-title" className="nuance-section">
+      <div className="nuance-section-container">
         {/* Nuance Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          style={{ marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)' }}
-        >
-          <div className="nuance-badge-row">
-            <span className="nuance-section-badge">ACADEMIC JOURNEY &amp; PROCESS</span>
+        <div className="nuance-section-header">
+          <div className="nuance-badge-wrap">
+            <span className="nuance-micro-badge">MY PROCESS &amp; JOURNEY</span>
           </div>
-          <h2 id="education-title" className="nuance-section-title">
-            Foundation built on <em>rigor</em>, executed with discipline.
+          <h2 id="education-title" className="nuance-editorial-title">
+            Academic rigor paired with <em>structured</em> discipline.
           </h2>
-          <p className="nuance-section-subtitle">
-            My formal computer applications education alongside a battle-tested software engineering process.
+          <p className="nuance-editorial-sub">
+            Formal Master of Computer Applications grounding combined with an agile, end-to-end software development lifecycle.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Bento Grid: Left Column (Education) | Right Column (Engineering Process & Philosophy) */}
-        <div className="nuance-bento-grid">
+        {/* Bento Grid: Academic Journey on Left | Engineering Lifecycle on Right */}
+        <div className="nuance-bento-layout">
           {/* Left Column: Academic Credentials */}
-          <div className="nuance-bento-col-edu">
-            <h3 className="bento-col-heading">
-              <span className="bento-badge-bullet">◆</span> Academic Milestones
-            </h3>
+          <div className="bento-column-left">
+            <div className="bento-column-header">
+              <span className="bento-bullet">◆</span>
+              <h3 className="bento-title-text">Academic Milestones</h3>
+            </div>
 
-            <div className="education-cards-stack">
+            <div className="bento-edu-cards-stack">
               {educationData.map((item, index) => {
                 const isPursuing = item.status === 'Pursuing';
                 return (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.35, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.35, delay: index * 0.08 }}
                   >
                     <SpotlightCard
-                      className="education-nuance-card nuance-corner-card"
-                      spotlightColor="rgba(0, 210, 255, 0.18)"
+                      className="bento-edu-card"
+                      spotlightColor="rgba(0, 168, 37, 0.08)"
                     >
                       <div className="corner-bracket corner-tl" aria-hidden="true" />
                       <div className="corner-bracket corner-tr" aria-hidden="true" />
                       <div className="corner-bracket corner-bl" aria-hidden="true" />
                       <div className="corner-bracket corner-br" aria-hidden="true" />
 
-                      <div className="edu-card-top">
-                        <div className="edu-icon-badge">{item.icon}</div>
-                        <div className="edu-header-meta">
-                          <div className="edu-title-row">
-                            <h4 className="edu-degree-title">{item.degree}</h4>
-                            {isPursuing && <span className="edu-live-tag">CURRENT</span>}
+                      <div className="edu-top-flex">
+                        <div className="edu-icon-container">{item.icon}</div>
+                        <div className="edu-info-group">
+                          <div className="edu-heading-row">
+                            <h4 className="edu-degree-heading">{item.degree}</h4>
+                            {isPursuing && <span className="edu-current-badge">CURRENT</span>}
                           </div>
-                          <span className="edu-institution-name">{item.institution}</span>
+                          <span className="edu-college-name">{item.institution}</span>
                         </div>
                       </div>
 
-                      <div className="edu-card-divider" />
+                      <div className="edu-card-divider-line" />
 
-                      <div className="edu-card-bottom">
-                        <div className="edu-score-pill">
-                          <span className="edu-score-label">{item.gradeType}</span>
-                          <span className="edu-score-val">{item.score}</span>
+                      <div className="edu-bottom-flex">
+                        <div className="edu-score-chip">
+                          <span className="score-type-label">{item.gradeType}:</span>
+                          <span className="score-value-bold">{item.score}</span>
                         </div>
-                        <span className="edu-period-text">{item.period}</span>
+                        <span className="edu-period-badge">{item.period}</span>
                       </div>
                     </SpotlightCard>
                   </motion.div>
@@ -117,58 +111,59 @@ const Education = () => {
             </div>
           </div>
 
-          {/* Right Column: Engineering Process & Craft */}
-          <div className="nuance-bento-col-process">
-            <h3 className="bento-col-heading">
-              <span className="bento-badge-bullet">◆</span> Software Engineering Lifecycle
-            </h3>
+          {/* Right Column: Engineering Lifecycle Tracker & Craftsmanship */}
+          <div className="bento-column-right">
+            <div className="bento-column-header">
+              <span className="bento-bullet">◆</span>
+              <h3 className="bento-title-text">Software Engineering Process</h3>
+            </div>
 
-            {/* Interactive Process Stepper Card */}
-            <div className="process-tracker-card nuance-corner-card">
+            {/* Stepper Card */}
+            <div className="nuance-process-card">
               <div className="corner-bracket corner-tl" aria-hidden="true" />
               <div className="corner-bracket corner-tr" aria-hidden="true" />
               <div className="corner-bracket corner-bl" aria-hidden="true" />
               <div className="corner-bracket corner-br" aria-hidden="true" />
 
-              <div className="process-stepper-nav">
+              <div className="stepper-buttons-row">
                 {ENGINEERING_STEPS.map((s, idx) => (
                   <button
                     key={s.step}
                     onClick={() => setActiveStep(idx)}
-                    className={`step-nav-btn ${activeStep === idx ? 'active' : ''}`}
-                    aria-label={`View step ${s.step}: ${s.title}`}
+                    className={`stepper-btn-chip ${activeStep === idx ? 'active' : ''}`}
+                    aria-label={`Select phase ${s.step}: ${s.title}`}
                   >
-                    <span className="step-nav-num">{s.step}</span>
-                    <span className="step-nav-label">{s.title}</span>
+                    <span className="chip-phase-num">{s.step}</span>
+                    <span className="chip-phase-label">{s.title}</span>
                   </button>
                 ))}
               </div>
 
-              {/* Active Step Showcase */}
-              <div className="active-step-content">
-                <div className="step-badge-row">
-                  <span className="active-step-index">PHASE {ENGINEERING_STEPS[activeStep].step}</span>
-                  <span className="active-step-tagline">{ENGINEERING_STEPS[activeStep].tagline}</span>
+              {/* Active Step Details */}
+              <div className="stepper-active-box">
+                <div className="stepper-meta-row">
+                  <span className="phase-indicator">PHASE {ENGINEERING_STEPS[activeStep].step}</span>
+                  <span className="phase-tagline">{ENGINEERING_STEPS[activeStep].tagline}</span>
                 </div>
-                <h4 className="active-step-title">{ENGINEERING_STEPS[activeStep].title}</h4>
-                <p className="active-step-desc">{ENGINEERING_STEPS[activeStep].desc}</p>
+                <h4 className="active-phase-title">{ENGINEERING_STEPS[activeStep].title}</h4>
+                <p className="active-phase-desc">{ENGINEERING_STEPS[activeStep].desc}</p>
               </div>
             </div>
 
-            {/* Philosophy Card */}
-            <div className="philosophy-card nuance-corner-card" style={{ marginTop: '1.25rem' }}>
+            {/* Craftsmanship Philosophy Card (Directly from Nuance) */}
+            <div className="nuance-craft-card">
               <div className="corner-bracket corner-tl" aria-hidden="true" />
               <div className="corner-bracket corner-tr" aria-hidden="true" />
               <div className="corner-bracket corner-bl" aria-hidden="true" />
               <div className="corner-bracket corner-br" aria-hidden="true" />
 
-              <span className="philosophy-micro-label">ENGINEERING PHILOSOPHY</span>
-              <p className="philosophy-quote">
-                &ldquo;I don&apos;t build software merely to add complexity. I build to solve real friction, architect clean systems, and deliver enduring reliability.&rdquo;
-              </p>
-              <div className="philosophy-author">
-                <span className="author-name">Ashwin E</span>
-                <span className="author-role">• Full Stack &amp; AI Developer</span>
+              <span className="craft-eyebrow">ENGINEERING CRAFTSMANSHIP</span>
+              <blockquote className="craft-quote-text">
+                &ldquo;I don&apos;t build software to impress. I build to express, solve real friction, and architect enduring reliability.&rdquo;
+              </blockquote>
+              <div className="craft-author-tag">
+                <span className="author-bold">Ashwin E</span>
+                <span className="author-role-sub">• Full-Stack &amp; AI Engineer</span>
               </div>
             </div>
           </div>

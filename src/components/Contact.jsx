@@ -212,8 +212,8 @@ const Contact = () => {
     };
 
     return (
-        <section id="contact" aria-labelledby="contact-title" className="section" style={{ position: 'relative' }}>
-            <div className="container">
+        <section id="contact" aria-labelledby="contact-title" className="nuance-section">
+            <div className="nuance-section-container">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -221,14 +221,14 @@ const Contact = () => {
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
                     {/* Nuance Section Header */}
-                    <div style={{ marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
-                        <div className="nuance-badge-row">
-                            <span className="nuance-section-badge">CONTACT &amp; INQUIRIES</span>
+                    <div className="nuance-section-header">
+                        <div className="nuance-badge-wrap">
+                            <span className="nuance-micro-badge">CONTACT &amp; INQUIRIES</span>
                         </div>
-                        <h2 id="contact-title" className="nuance-section-title">
+                        <h2 id="contact-title" className="nuance-editorial-title">
                             Let&apos;s start a <em>conversation</em>.
                         </h2>
-                        <p className="nuance-section-subtitle">
+                        <p className="nuance-editorial-sub">
                             Have a role, project, or question? Send a message or reach out through my direct links.
                         </p>
                     </div>

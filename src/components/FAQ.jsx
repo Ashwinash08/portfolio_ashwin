@@ -33,29 +33,23 @@ const FAQ = () => {
   };
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section" style={{ position: 'relative' }}>
-      <div className="container">
+    <section id="faq" aria-labelledby="faq-title" className="nuance-section">
+      <div className="nuance-section-container">
         {/* Nuance Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          style={{ marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)' }}
-        >
-          <div className="nuance-badge-row">
-            <span className="nuance-section-badge">FREQUENTLY ASKED QUESTIONS</span>
+        <div className="nuance-section-header">
+          <div className="nuance-badge-wrap">
+            <span className="nuance-micro-badge">FREQUENTLY ASKED QUESTIONS</span>
           </div>
-          <h2 id="faq-title" className="nuance-section-title">
+          <h2 id="faq-title" className="nuance-editorial-title">
             Answers to common <em>questions</em> about working together.
           </h2>
-          <p className="nuance-section-subtitle">
+          <p className="nuance-editorial-sub">
             Insights into my availability, development workflow, technology competencies, and collaboration style.
           </p>
-        </motion.div>
+        </div>
 
-        {/* FAQ Accordion Stack */}
-        <div className="faq-accordion-stack">
+        {/* FAQ Stack */}
+        <div className="nuance-faq-stack">
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
@@ -64,11 +58,11 @@ const FAQ = () => {
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.35, delay: index * 0.06 }}
               >
                 <SpotlightCard
-                  className={`faq-card nuance-corner-card ${isOpen ? 'active-faq' : ''}`}
-                  spotlightColor="rgba(0, 210, 255, 0.14)"
+                  className={`nuance-faq-box ${isOpen ? 'active-faq' : ''}`}
+                  spotlightColor="rgba(0, 168, 37, 0.08)"
                 >
                   <div className="corner-bracket corner-tl" aria-hidden="true" />
                   <div className="corner-bracket corner-tr" aria-hidden="true" />
@@ -78,10 +72,10 @@ const FAQ = () => {
                   <button
                     onClick={() => toggleItem(index)}
                     aria-expanded={isOpen}
-                    className="faq-question-btn"
+                    className="faq-question-toggle"
                   >
-                    <span className="faq-question-text">{item.q}</span>
-                    <span className={`faq-toggle-icon ${isOpen ? 'rotated' : ''}`} aria-hidden="true">
+                    <span className="faq-question-label">{item.q}</span>
+                    <span className="faq-symbol" aria-hidden="true">
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
@@ -92,11 +86,11 @@ const FAQ = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                         style={{ overflow: 'hidden' }}
                       >
-                        <div className="faq-answer-inner">
-                          <p className="faq-answer-text">{item.a}</p>
+                        <div className="faq-answer-container">
+                          <p className="faq-answer-paragraph">{item.a}</p>
                         </div>
                       </motion.div>
                     )}

@@ -18,63 +18,66 @@ const Footer = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="nuance-footer" role="contentinfo">
-      <div className="container">
+    <footer className="nuance-footer-wrapper" role="contentinfo">
+      <div className="nuance-section-container">
         {/* Nuance Large Callout Banner */}
-        <div className="nuance-footer-banner nuance-corner-card">
+        <div className="nuance-footer-banner-card">
           <div className="corner-bracket corner-tl" aria-hidden="true" />
           <div className="corner-bracket corner-tr" aria-hidden="true" />
           <div className="corner-bracket corner-bl" aria-hidden="true" />
           <div className="corner-bracket corner-br" aria-hidden="true" />
 
-          <div className="footer-banner-inner">
-            <span className="nuance-section-badge">NEXT STEPS</span>
-            <h3 className="footer-callout-heading">
-              Ready to engineer something <span className="nuance-italic-accent">extraordinary</span> together?
+          <div className="footer-callout-inner">
+            <span className="nuance-micro-badge">GET IN TOUCH</span>
+            <h3 className="footer-headline-text">
+              Ready to elevate your engineering <em>experience</em>?
             </h3>
-            <p className="footer-callout-sub">
+            <p className="footer-lead-text">
               Whether you are hiring for full-stack engineering, AI/ML development, or technical problem-solving, let&apos;s build software that makes an impact.
             </p>
 
-            <div className="footer-banner-actions">
+            <div className="footer-actions-row">
               <a
                 href="#contact"
                 onClick={(e) => handleNav('contact', e)}
-                className="nuance-btn-primary"
+                className="nuance-cta-btn-dark"
               >
                 <span>Initiate Conversation</span>
-                <span className="btn-arrow" aria-hidden="true">↗</span>
+                <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
 
               <a
                 href="/ASHWIN_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="nuance-btn-ghost"
+                className="nuance-cta-btn-outline"
               >
                 <span>Download Resume</span>
-                <span className="btn-arrow" aria-hidden="true">↗</span>
+                <span className="cta-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Footer Meta Row */}
-        <div className="nuance-footer-meta">
-          <div className="footer-brand-col">
-            <span className="footer-logo-text">Ashwin E<span className="text-cyan">.</span></span>
-            <span className="footer-role-text">Full-Stack &amp; AI/ML Software Developer • Bangalore, India</span>
+        {/* Footer Navigation & Brand Row */}
+        <div className="nuance-footer-meta-row">
+          <div className="footer-identity-col">
+            <span className="footer-brand-title">
+              Ashwin E<span className="brand-dot">.</span>
+            </span>
+            <span className="footer-tagline">
+              Full-Stack &amp; AI Software Developer • MCA 2026 • Bangalore, India
+            </span>
           </div>
 
-          {/* Quick Links */}
-          <nav aria-label="Footer Quick Navigation" className="footer-nav-col">
+          <nav aria-label="Footer Quick Links" className="footer-links-row">
             {[
-              { id: 'home', label: 'Home' },
+              { id: 'hero', label: 'Home' },
               { id: 'about', label: 'About' },
               { id: 'services', label: 'What I Do' },
-              { id: 'projects', label: 'Works' },
-              { id: 'education', label: 'Education' },
-              { id: 'skills', label: 'Skills' },
+              { id: 'works', label: 'Works' },
+              { id: 'bento', label: 'Process' },
+              { id: 'design-tools', label: 'Expertise' },
               { id: 'faq', label: 'FAQ' },
               { id: 'contact', label: 'Contact' }
             ].map((link) => (
@@ -82,29 +85,29 @@ const Footer = ({ onNavigate }) => {
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={(e) => handleNav(link.id, e)}
-                className="footer-nav-link"
+                className="footer-nav-anchor"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Back to top */}
           <button
             onClick={scrollToTop}
-            className="footer-back-to-top"
+            className="footer-top-btn"
             aria-label="Back to top of page"
           >
             <span>Back to top</span>
-            <span className="top-arrow" aria-hidden="true">↑</span>
+            <span className="cta-arrow" aria-hidden="true">↑</span>
           </button>
         </div>
 
-        <div className="nuance-footer-bottom">
-          <span className="copyright-text">
-            © {currentYear} Ashwin E. Designed &amp; engineered with React, Framer Motion, and Nuance architectural aesthetics.
+        {/* Bottom Copyright */}
+        <div className="nuance-footer-bottom-row">
+          <span className="copyright-label">
+            © {currentYear} Ashwin E. Designed &amp; engineered in the Nuance architectural aesthetic.
           </span>
-          <span className="footer-location-pill">📍 Bangalore, KA, India</span>
+          <span className="location-chip">📍 Bangalore, Karnataka, India</span>
         </div>
       </div>
     </footer>

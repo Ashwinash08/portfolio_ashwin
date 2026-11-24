@@ -10,64 +10,25 @@ const TICKER_ITEMS = [
   'SYSTEM ARCHITECTURE',
   'DOCKER & CLOUD',
   'COMPUTER VISION',
-  'TIME SERIES & LSTM',
-  'FASTAPI & NODE.JS',
-  'RESPONSIVE UI/UX'
+  'TIME SERIES & LSTM'
 ];
 
 const MarqueeTicker = () => {
   return (
     <div
-      aria-label="Core Technology Competencies"
-      className="marquee-ticker-container"
-      style={{
-        width: '100%',
-        overflow: 'hidden',
-        borderTop: '1px solid var(--border-subtle)',
-        borderBottom: '1px solid var(--border-subtle)',
-        background: 'rgba(4, 7, 17, 0.65)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        paddingBlock: '0.9rem',
-        position: 'relative',
-        zIndex: 2,
-        userSelect: 'none'
-      }}
+      aria-label="Core Technical Competencies"
+      className="nuance-ticker-strip"
     >
-      {/* Left/right edge gradient masks for smooth fade */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          bottom: 0,
-          width: 'clamp(40px, 8vw, 100px)',
-          background: 'linear-gradient(to right, var(--bg, #040711), transparent)',
-          zIndex: 3,
-          pointerEvents: 'none'
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          right: 0,
-          bottom: 0,
-          width: 'clamp(40px, 8vw, 100px)',
-          background: 'linear-gradient(to left, var(--bg, #040711), transparent)',
-          zIndex: 3,
-          pointerEvents: 'none'
-        }}
-      />
+      <div className="ticker-fade-mask-left" aria-hidden="true" />
+      <div className="ticker-fade-mask-right" aria-hidden="true" />
 
-      <div className="marquee-track">
-        {/* Render twice for continuous seamless infinite loop */}
+      <div className="nuance-ticker-track">
         {[0, 1].map((copyIdx) => (
-          <div key={copyIdx} className="marquee-group" aria-hidden={copyIdx === 1}>
+          <div key={copyIdx} className="nuance-ticker-group" aria-hidden={copyIdx === 1}>
             {TICKER_ITEMS.map((item, idx) => (
-              <span key={idx} className="marquee-item">
-                <span className="marquee-text">{item}</span>
-                <span className="marquee-dot" aria-hidden="true">✦</span>
+              <span key={idx} className="nuance-ticker-item">
+                <span className="nuance-green-dot" aria-hidden="true" />
+                <span className="ticker-text">{item}</span>
               </span>
             ))}
           </div>
