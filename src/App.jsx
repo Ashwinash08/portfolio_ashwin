@@ -19,9 +19,9 @@ const SECTIONS = [
   { id: 'hero', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'services', label: 'What I Do' },
-  { id: 'works', label: 'Works' },
   { id: 'bento', label: 'Education' },
   { id: 'design-tools', label: 'Skills' },
+  { id: 'works', label: 'Projects' },
   { id: 'contact', label: 'Contact' }
 ];
 
@@ -132,16 +132,16 @@ function App() {
           {/* What I Do / Services Grid */}
           <Services />
 
-          {/* Selected Works */}
-          <Projects />
-
-          {/* Redesigned Education & Process Section */}
+          {/* Redesigned Education & Process Section (Education First) */}
           <Education />
 
-          {/* Technical Skills & Expertise (Zero Percentages) */}
+          {/* Technical Skills & Expertise (Then Skills) */}
           <Skills />
 
-          {/* Redesigned Contact Section */}
+          {/* Selected Projects (Then Projects) */}
+          <Projects />
+
+          {/* Contact Section */}
           <Contact />
         </Suspense>
       </main>
