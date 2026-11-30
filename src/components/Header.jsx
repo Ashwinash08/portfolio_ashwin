@@ -54,7 +54,6 @@ const Header = ({ currentPage = 'hero', onNavigate, pages = [] }) => {
               <span className="brand-full-name">
                 Ashwin E<span className="brand-dot">.</span>
               </span>
-              <span className="brand-sub-title">Software &amp; AI</span>
             </div>
           </button>
 

@@ -10,7 +10,7 @@ const Experience = () => {
         {/* Nuance Section Header */}
         <div className="nuance-section-header">
           <div className="nuance-badge-wrap">
-            <span className="nuance-micro-badge">INTERNSHIPS &amp; INDUSTRY EXPERIENCE</span>
+            <span className="nuance-micro-badge">INTERNSHIPS</span>
           </div>
           <h2 id="internship-title" className="nuance-editorial-title">
             Hands-on industry <em>experience</em> building software.
