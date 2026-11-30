@@ -234,7 +234,7 @@ const Contact = () => {
             <div className="bento-column-header">
               <span className="bento-bullet"></span>
               <h3 className="bento-title-text">Direct Channels</h3>
-            </div><br />
+            </div>
             <div className="contact-channel-stack">
               {CONTACT_CHANNELS.map((ch, idx) => (
                 <motion.div
@@ -297,7 +297,7 @@ const Contact = () => {
             <div className="bento-column-header">
               <span className="bento-bullet"></span>
               <h3 className="bento-title-text">Direct Dispatch</h3>
-            </div><br />
+            </div>
             <div className="contact-form-card">
               <div className="corner-bracket corner-tl" aria-hidden="true" />
               <div className="corner-bracket corner-tr" aria-hidden="true" />
