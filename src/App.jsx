@@ -9,7 +9,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 // Code-split below-the-fold sections
 const About = lazy(() => import('./components/About'));
-const Services = lazy(() => import('./components/Services'));
 const Projects = lazy(() => import('./components/Projects'));
 const Education = lazy(() => import('./components/Education'));
 const Skills = lazy(() => import('./components/Skills'));
@@ -19,7 +18,6 @@ const Contact = lazy(() => import('./components/Contact'));
 const SECTIONS = [
   { id: 'hero', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'services', label: 'What I Do' },
   { id: 'bento', label: 'Education' },
   { id: 'design-tools', label: 'Skills' },
   { id: 'works', label: 'Projects' },
@@ -117,9 +115,6 @@ function App() {
         <Suspense fallback={<SectionFallback />}>
           {/* About Section */}
           <About />
-
-          {/* What I Do / Services Grid */}
-          <Services />
 
           {/* Redesigned Education & Process Section (Education First) */}
           <Education />

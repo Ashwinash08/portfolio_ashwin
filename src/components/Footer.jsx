@@ -35,7 +35,6 @@ const Footer = ({ onNavigate }) => {
             {[
               { id: 'hero', label: 'Home' },
               { id: 'about', label: 'About' },
-              { id: 'services', label: 'What I Do' },
               { id: 'bento', label: 'Education' },
               { id: 'design-tools', label: 'Skills' },
               { id: 'works', label: 'Projects' },
