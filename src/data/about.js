@@ -1,14 +1,14 @@
 export const corePillars = [
     {
         num: '#01',
-        title: 'Final Semester MCA',
+        title: 'MCA Graduate',
         category: 'East Point College (8.5 CGPA)',
-        desc: 'Currently in the final semester pursuing Master of Computer Applications (2024–2026), building on a solid BCA background with deep expertise in computer science fundamentals.'
+        desc: 'Master of Computer Applications with an 8.5 CGPA, building on a strong BCA foundation with deep expertise in computer science fundamentals.'
     },
     {
         num: '#02',
         title: 'Full-Stack Engineering',
-        category: 'React, Python & Django',
+        category: 'Python & Django',
         desc: 'Hands-on experience developing end-to-end web applications, modular reactive interfaces, secure RESTful APIs, and scalable relational & NoSQL databases.'
     },
     {

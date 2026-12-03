@@ -3,13 +3,15 @@ import React from 'react';
 const TICKER_ITEMS = [
   'FULL-STACK DEVELOPMENT',
   'AI & MACHINE LEARNING',
-  'REACT.JS & NEXT.JS',
   'PYTHON & DJANGO',
-  'MySQL & MONGODB',
+  'MySQL, SQLite & MONGODB',
   'SYSTEM ARCHITECTURE',
   'CLOUD',
   'COMPUTER VISION',
-  'TIME SERIES & LSTM'
+  'Java',
+  'C & C++',
+  'HTML5',
+  'CSS3'
 ];
 
 const MarqueeTicker = () => {

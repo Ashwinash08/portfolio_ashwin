@@ -4,11 +4,12 @@ export const skillCategories = [
         id: "Frontend",
         icon: "🌐",
         skills: [
+            "HTML",
+            "CSS",
             "React",
-            "JavaScript (ES6+)",
-            "HTML5",
-            "CSS3 / Modern Styling",
-            "Responsive UI Design"
+            "JavaScript",
+            "Responsive UI Design",
+            "Bootstrap"
         ]
     },
     {
@@ -18,7 +19,9 @@ export const skillCategories = [
         skills: [
             "Python",
             "Django",
-            "RESTful APIs",
+            "Java",
+            "C",
+            "C++",
             "MySQL",
             "MongoDB",
             "SQLite"
@@ -30,7 +33,9 @@ export const skillCategories = [
         icon: "🧠",
         skills: [
             "Pandas & NumPy",
-            "Matplotlib Data Viz",
+            "Matplotlib",
+            "Seaborn",
+            "Tensorflow & Keras",
             "Scikit-Learn",
             "Regression & Time-Series",
             "Neural Networks / Deep Learning",
@@ -44,8 +49,7 @@ export const skillCategories = [
         skills: [
             "Git & GitHub",
             "VS Code",
-            "Postman",
-            "C / Java (OOP Core)"
+            "Antigravity"
         ]
     }
 ];
