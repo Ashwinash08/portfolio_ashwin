@@ -2,30 +2,7 @@ import React, { useState } from 'react';
 import SpotlightCard from './SpotlightCard';
 import { motion, AnimatePresence } from 'framer-motion';
 import { skillCategories, filterTabs } from '../data/skills';
-
-const TECH_ICONS = {
-  React: '⚛️',
-  'JavaScript (ES6+)': '⚡',
-  HTML5: '🌐',
-  'CSS3 / Modern Styling': '🎨',
-  'Responsive UI Design': '📱',
-  Python: '🐍',
-  Django: '🎯',
-  'RESTful APIs': '🔌',
-  MySQL: '🐬',
-  MongoDB: '🍃',
-  SQLite: '💾',
-  'Pandas & NumPy': '📊',
-  'Matplotlib Data Viz': '📈',
-  'Scikit-Learn': '🤖',
-  'Regression & Time-Series': '⏱️',
-  'Neural Networks / Deep Learning': '🧠',
-  'Blockchain Fundamentals': '⛓️',
-  'Git & GitHub': '🐙',
-  'VS Code': '💻',
-  Postman: '🚀',
-  'C / Java (OOP Core)': '☕'
-};
+import { SkillIcon, CategoryIcon } from './SkillIcons';
 
 const Skills = () => {
   const [activeTab, setActiveTab] = useState('All');
@@ -84,7 +61,9 @@ const Skills = () => {
                   <div className="corner-bracket corner-br" aria-hidden="true" />
 
                   <div className="category-card-header">
-                    <span className="category-glyph-icon" aria-hidden="true">{category.icon}</span>
+                    <span className="category-glyph-icon" aria-hidden="true">
+                      <CategoryIcon id={category.id} fallback={category.icon} />
+                    </span>
                     <div>
                       <h3 className="category-title-text">{category.title}</h3>
                       <span className="category-tech-count">{category.skills.length} Core Competencies</span>
@@ -93,25 +72,24 @@ const Skills = () => {
 
                   {/* Strictly Zero Percentages */}
                   <div className="category-skills-chips-flow">
-                    {category.skills.map((skillName, sIdx) => {
-                      const icon = TECH_ICONS[skillName] || '🔹';
-                      return (
-                        <motion.div
-                          key={sIdx}
-                          whileHover={{ y: -3, scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          transition={{ type: 'spring', stiffness: 420, damping: 25 }}
+                    {category.skills.map((skillName, sIdx) => (
+                      <motion.div
+                        key={sIdx}
+                        whileHover={{ y: -3, scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ type: 'spring', stiffness: 420, damping: 25 }}
+                      >
+                        <SpotlightCard
+                          className="nuance-tech-pill-card"
+                          spotlightColor="rgba(0, 168, 37, 0.12)"
                         >
-                          <SpotlightCard
-                            className="nuance-tech-pill-card"
-                            spotlightColor="rgba(0, 168, 37, 0.12)"
-                          >
-                            <span className="tech-pill-icon" aria-hidden="true">{icon}</span>
-                            <span className="tech-pill-name">{skillName}</span>
-                          </SpotlightCard>
-                        </motion.div>
-                      );
-                    })}
+                          <span className="tech-pill-icon" aria-hidden="true">
+                            <SkillIcon name={skillName} />
+                          </span>
+                          <span className="tech-pill-name">{skillName}</span>
+                        </SpotlightCard>
+                      </motion.div>
+                    ))}
                   </div>
                 </div>
               ))}
